@@ -46,11 +46,13 @@ test:
 #
 # You can use this database configuration with:
 #
-#   production:
-#     url: <%= ENV['DATABASE_URL'] %>
-#
+
+#削除production:
+#url: <%= ENV['DATABASE_URL'] %>
+#database: potepanec_2_7_production
+#username: potepanec
+#password: <%= ENV['POTEPANEC_DATABASE_PASSWORD'] %>
+
 production:
   <<: *default
-  database: potepanec_2_7_production
-  username: potepanec
-  password: <%= ENV['POTEPANEC_DATABASE_PASSWORD'] %>
+  url: <%= ENV['JAWSDB_URL']&.sub('mysql://', 'mysql2://') %>

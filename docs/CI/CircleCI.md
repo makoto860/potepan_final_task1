@@ -70,6 +70,8 @@ CircleCIとの連携後、以下のようなフローで最終課題を提出す
 
 ![CircleCI Build Failed](../images/CI/08_build-failed.png)
 
+--------------------------------------------------ここまで完了
+
 また、Github上でPull Requestを作成することで、自動的にCircleCI上でCIが実行されるようにもなっています。
 
 ![CircleCI On Pull Request](../images/CI/09_on-pull-request.png)

@@ -1,8 +1,7 @@
 Rails.application.routes.draw do
   mount Spree::Core::Engine, at: '/spree'
 
-  #get 'products/:id', to:'potepan/products#show', as: 'product'
-  resources :products, controller: "potepan/products", only: [:show]
-  root to: 'potepan/products#show'
+  root to: 'home#index'
   resources :cart, only: :index, controller: 'cart'
+  get '/products/:id', to: 'potepan/products#show', as: :product_show
 end

@@ -25,14 +25,14 @@
         <div class="ProductSlider__carousel slide" data-ride="carousel">
 
         <div class="carousel-inner">
-            <%= image_tag @product.display_image.attachment(:small), class: 'ProductSlider__image' %>
+            <%= image_tag @product.images.first.attachment(:small), class: 'ProductSlider__image' %>
           </div>
         </div>
 
       </div>
       <section class="ProductDetail">
         <h2 class="ProductDetail__name">
-          Solidus T-Shirt
+          <%= @product.name %>
         </h2>
         <div class="ProductDetail__size-buttons">
           <div class="SizeButton">
@@ -57,7 +57,7 @@
         </div>
 
         <h3 class="ProductDetail__price">
-          $19.99
+          <%= @product.display_price %>
         </h3>
 
         <label class="SubTotalForItem__label" for="item-count">数量</label>
@@ -115,3 +115,23 @@
   </div>
 </body>
 </html>
+create_table "spree_products", id: :integer, charset: "utf8mb3", force: :cascade do |t|
+    t.string "name", default: "", null: false
+    t.text "description"
+    t.datetime "available_on"
+    t.datetime "deleted_at"
+    t.string "slug"
+    t.text "meta_description"
+    t.string "meta_keywords"
+    t.integer "tax_category_id"
+    t.integer "shipping_category_id"
+    t.datetime "created_at", precision: 6
+    t.datetime "updated_at", precision: 6
+    t.boolean "promotionable", default: true
+    t.string "meta_title"
+    t.datetime "discontinue_on"
+    t.index ["available_on"], name: "index_spree_products_on_available_on"
+    t.index ["deleted_at"], name: "index_spree_products_on_deleted_at"
+    t.index ["name"], name: "index_spree_products_on_name"
+    t.index ["slug"], name: "index_spree_products_on_slug", unique: true
+  end

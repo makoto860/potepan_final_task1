@@ -1,11 +1,18 @@
 require 'rails_helper'
+require 'spree/testing_support/factories'#←これを追加する
 
 RSpec.describe "Potepan::Products", type: :request do
-  describe "GET /products/:id" do
+  let!(:product) { create(:product) }
+  let!(:image) { create(:image) }
 
-    it "正常に商品詳細ページにアクセスできること" do
-      visit get product_show_path(@product.id)
-      expect(page).to have_http_status
+  before do
+    product.images << image
+    get product_show_path(product.id)
+  end
+
+  describe "正常" do
+    it "商品詳細ページが表示できること" do
+      expect(response).to have_http_status(:ok)
     end
   end
 

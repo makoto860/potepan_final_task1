@@ -24,8 +24,8 @@
       <div class="ProductSlider">
         <div class="ProductSlider__carousel slide" data-ride="carousel">
 
-        <div class="carousel-inner">
-            <%= image_tag @product.images.first.attachment(:small), class: 'ProductSlider__image' %>
+          <div class="carousel-inner">
+            <%= image_tag @product.images.first.attachment(:product), class: 'ProductSlider__image' %>
           </div>
         </div>
 

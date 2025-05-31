@@ -41,6 +41,8 @@ gem 'solidus_paypal_commerce_platform'
 gem 'bigdecimal'
 gem 'mutex_m'
 gem 'base64'
+gem 'rubocop', require:false
+gem 'rubocop-rails', require:false
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -52,6 +54,7 @@ group :development, :test do
   gem 'pry-byebug'
   gem 'rails-erd'
   gem 'annotate'
+  gem 'rubocop-airbnb'
 end
 
 group :development do

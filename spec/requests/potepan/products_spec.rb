@@ -16,8 +16,11 @@ RSpec.describe 'Potepan::Products', type: :request do
     expect(response).to have_http_status(:ok)
   end
 
-  it '正常に商品の名前、価格が取得できていること' do
+  it '正常に商品の名前が取得できていること' do
     expect(response.body).to include product.name
+  end
+
+  it '正常に価格が取得できていること' do
     expect(response.body).to include product.display_price.to_s
   end
 

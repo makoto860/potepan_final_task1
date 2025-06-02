@@ -1,0 +1,16 @@
+AllCops:
+  NewCops: enable
+  Exclude:
+    - 'bin/**/*'
+    - 'db/**/*'
+    - 'vendor/**/*'
+    - 'config/**/*'
+    - 'app/controllers/application_controller.rb'
+
+plugins:
+  - rubocop-rails
+  - rubocop-factory_bot
+  - rubocop-rspec
+
+Style/Documentation:
+  Enabled: false

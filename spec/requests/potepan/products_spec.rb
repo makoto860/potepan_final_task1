@@ -1,7 +1,9 @@
-require 'rails_helper'
-require 'spree/testing_support/factories'#追加
+# frozen_string_literal: true
 
-RSpec.describe "Potepan::Products", type: :request do
+require 'rails_helper'
+require 'spree/testing_support/factories' # 追加
+
+RSpec.describe 'Potepan::Products', type: :request do
   let!(:product) { create(:product) }
   let!(:image) { create(:image) }
 
@@ -10,11 +12,11 @@ RSpec.describe "Potepan::Products", type: :request do
     get product_show_path(product.id)
   end
 
-  it "商品詳細ページが表示できること" do
+  it '商品詳細ページが表示できること' do
     expect(response).to have_http_status(:ok)
   end
 
-  it "正常に商品の名前、価格が取得できていること" do
+  it '正常に商品の名前、価格が取得できていること' do
     expect(response.body).to include product.name
     expect(response.body).to include product.display_price.to_s
   end

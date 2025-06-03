@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'spree/testing_support/factories' #追加
+require 'spree/testing_support/factories' # 追加
 
 RSpec.describe 'Potepan::Products', type: :request do
   let!(:product) { create(:product) }

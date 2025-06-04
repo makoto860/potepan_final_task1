@@ -5,5 +5,7 @@ Rails.application.routes.draw do
 
   root to: 'home#index'
   resources :cart, only: :index, controller: 'cart'
-  get '/products/:id', to: 'potepan/products#show', as: :product_show
+  namespace :potepan do
+    resources :products, only: [:show]
+  end
 end

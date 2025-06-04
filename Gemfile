@@ -40,15 +40,6 @@ gem 'solidus_auth_devise'
 gem 'solidus_i18n'
 gem 'solidus_paypal_commerce_platform'
 
-gem 'base64'
-gem 'bigdecimal'
-gem 'mutex_m'
-
-gem 'rubocop', require: false
-gem 'rubocop-factory_bot'
-gem 'rubocop-rails', require: false
-gem 'rubocop-rspec'
-
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'annotate'
@@ -62,6 +53,11 @@ group :development, :test do
   gem 'rspec-rails'
   gem 'rubocop-airbnb'
   gem 'spring-commands-rspec'
+
+  gem 'rubocop', require: false
+  gem 'rubocop-factory_bot'
+  gem 'rubocop-rails', require: false
+  gem 'rubocop-rspec'
 end
 
 group :development do

@@ -1,34 +1,23 @@
-<html>
 <head>
-  <title>Solidus T-Shirt - BIGBAG Store</title>
-
   <meta name="csrf-param" content="authenticity_token">
   <meta name="csrf-token" content="akB4wA6inEP81Hf9zQhaRMLOCyYa4+mygvcyZ8+0ywFZBsQiDeUvnjNF8vXf3YVpR+aq0VHYQ7CgRQr5PRvPAQ==">
   <link rel="stylesheet" media="all" href="/assets/application-1cb658839570f38d2aa654d3ca63cb6a0b0cef1dd8bf3aa997c11656210d565e.css">
   <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon-ad0ea10d7701174ce3fb5aa68547f2a32178c97835b4bd2161a0155e8736c8ee.ico">
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <link rel="stylesheet" media="all" href="/assets/application-1cb658839570f38d2aa654d3ca63cb6a0b0cef1dd8bf3aa997c11656210d565e.css">
   <link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css?family=Oxygen:400,300,700">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 </head>
 
-<body>
-  <div class="Container ProductsContainer">
-    <div class="ProductWrapper">
-      <div class="ProductSlider">
-        <div class="ProductSlider__carousel slide" data-ride="carousel">
-
-          <div class="carousel-inner">
-            <%= image_tag @product.images.first.attachment(:product), class: 'ProductSlider__image' %>
-          </div>
+<div class="Container ProductsContainer">
+  <div class="ProductWrapper">
+    <div class="ProductSlider">
+      <div class="ProductSlider__carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+          <%= image_tag @product.images.first.attachment(:product), class: 'ProductSlider__image' %>
         </div>
-
+        </div>
       </div>
       <section class="ProductDetail">
         <h2 class="ProductDetail__name">
@@ -79,6 +68,7 @@
         <a class="ProductDetail__add-button" href="/cart">カートに入れる</a>
       </section>
     </div>
+
     <section class="RelatedProducts">
       <h3 class="RelatedProducts__title">一緒に見られている商品</h3>
       <ul class="RelatedProducts__list">
@@ -113,5 +103,4 @@
       </ul>
     </section>
   </div>
-</body>
-</html>
+</div>

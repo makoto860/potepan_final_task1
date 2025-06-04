@@ -9,7 +9,7 @@ RSpec.describe 'Potepan::Products', type: :request do
 
   before do
     product.images << image
-    get product_show_path(product.id)
+    get potepan_product_path(product.id)
   end
 
   it '商品詳細ページが表示できること' do

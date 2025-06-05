@@ -51,7 +51,7 @@ group :development, :test do
   gem 'rails-controller-testing'
   gem 'rails-erd'
   gem 'rspec-rails'
-  gem 'rubocop-airbnb'
+  gem 'rubocop-airbnb', require: false
   gem 'spring-commands-rspec'
 
   gem 'rubocop', require: false

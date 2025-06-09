@@ -1,2 +1,2 @@
-inherit_gem:
-  rubocop_airbnb: rubocop.yml
+plugins:
+  - rubocop-airbnb

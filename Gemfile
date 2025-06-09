@@ -43,7 +43,7 @@ gem 'solidus_paypal_commerce_platform'
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'annotate'
-  gem 'byebug', platforms: %i[mri mingw x64_mingw]
+  gem 'byebug', platforms: %i(mri mingw x64_mingw)
   gem 'factory_bot_rails'
   gem 'pry-byebug'
   gem 'pry-doc'
@@ -51,13 +51,15 @@ group :development, :test do
   gem 'rails-controller-testing'
   gem 'rails-erd'
   gem 'rspec-rails'
-  gem 'rubocop-airbnb', require: false
   gem 'spring-commands-rspec'
 
   gem 'rubocop', require: false
   gem 'rubocop-factory_bot'
   gem 'rubocop-rails', require: false
   gem 'rubocop-rspec'
+  gem 'rubocop-airbnb'
+  gem 'rubocop-performance'
+  gem 'rubocop-rspec_rails'
 end
 
 group :development do
@@ -70,6 +72,6 @@ group :development do
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
+gem 'tzinfo-data', platforms: %i(mingw mswin x64_mingw jruby)
 
 gem 'aws-sdk-s3', '~> 1'

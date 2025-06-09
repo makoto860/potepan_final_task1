@@ -369,6 +369,10 @@ GEM
     rubocop-rspec (3.6.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.72, >= 1.72.1)
+    rubocop-rspec_rails (2.31.0)
+      lint_roller (~> 1.1)
+      rubocop (~> 1.72, >= 1.72.1)
+      rubocop-rspec (~> 3.5)
     ruby-graphviz (1.2.5)
       rexml
     ruby-progressbar (1.13.0)
@@ -536,8 +540,10 @@ DEPENDENCIES
   rubocop
   rubocop-airbnb
   rubocop-factory_bot
+  rubocop-performance
   rubocop-rails
   rubocop-rspec
+  rubocop-rspec_rails
   sass-rails (~> 6.0)
   solidus (~> 2.11.0)
   solidus_auth_devise

@@ -1,2 +1,0 @@
-rubocopでテスト止まる
-Unable to find gem rubocop_airbnb; is the gem installed? Gem::MissingSpecError

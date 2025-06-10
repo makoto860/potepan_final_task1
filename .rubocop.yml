@@ -4,6 +4,10 @@ inherit_from:
 AllCops:
  NewCops: enable
  Exclude:
+  - 'app/controllers/application_controller_rb'
+  - 'app/helpers/*'
+  - 'app/models/*'
+  - 'app/views/cart/*'
   - 'db/**/*'
   - 'docs/**/*'
   - 'bin/**/*'

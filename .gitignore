@@ -4,6 +4,13 @@
 # or operating system, you probably want to add a global ignore instead:
 #   git config --global core.excludesfile '~/.gitignore_global'
 
+#files changedで差分減らす
+db/**/*
+docs/**/*
+bin/**/*
+log/**/*
+tmp/**/*
+
 # Ignore bundler config.
 /.bundle
 

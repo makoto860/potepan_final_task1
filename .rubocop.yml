@@ -4,20 +4,12 @@ inherit_from:
 AllCops:
  NewCops: enable
  Exclude:
-  - 'app/controllers/application_controller_rb'
-  - 'app/helpers/*'
-  - 'app/models/*'
-  - 'app/views/cart/*'
   - 'db/**/*'
-  - 'docs/**/*'
   - 'bin/**/*'
   - 'log/**/*'
   - 'tmp/**/*'
   - 'config/environments/*'
   - 'config/application.rb'
-  - 'config/cable.yml'
-  - 'config/database.yml'
-  - 'config/environment.rb'
   - 'config/puma.rb'
   - 'config/secrets.yml'
   - 'config/spring.rb'

@@ -5,15 +5,23 @@
 #   git config --global core.excludesfile '~/.gitignore_global'
 
 #files changedで差分減らす
-/db/**/*
-/docs/**/*
-/bin/**/*
-/log/**/*
-/tmp/**/*
-/config/environments/*
-/config/initializers/*
-/lib/**/*
-/vendor/**/*
+db/**/*
+docs/**/*
+bin/**/*
+log/**/*
+public/*
+storage/*
+tmp/**/*
+config/environments/*
+config/initializers/*
+config/cable.yml
+config/database.yml
+config/puma.rb
+config/secrets/yml
+config/spring.rb
+config/storage.yml
+lib/**/*
+vendor/**/*
 
 # Ignore bundler config.
 /.bundle

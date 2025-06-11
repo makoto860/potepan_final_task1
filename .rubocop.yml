@@ -1,14 +1,22 @@
 inherit_from:
   - .rubocop_airbnb.yml
 
+require:
+  - rubocop-performance
+  - rubocop-rails
+
 AllCops:
+  SuggestExtensions: false
   NewCops: enable
   Exclude:
     - 'db/**/*'
-    - 'bin/*'
+    - 'bin/**/*'
+    - 'log/**/*'
+    - 'tmp/**/*'
     - 'config/environments/*'
     - 'config/application.rb'
     - 'config/initializers/*'
+    - 'config/puma.rb'
     - 'config/spring.rb'
     - 'lib/tasks/*'
     - 'vendor/**/*'

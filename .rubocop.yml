@@ -1,7 +1,8 @@
 inherit_from:
   - .rubocop_airbnb.yml
 
-require:
+plugins:
+  - rubocop-rspec_rails
   - rubocop-performance
   - rubocop-rails
 
@@ -18,9 +19,7 @@ AllCops:
     - 'config/initializers/*'
     - 'config/puma.rb'
     - 'config/spring.rb'
+    - 'config/storage.yml'
     - 'lib/tasks/*'
     - 'vendor/**/*'
     - 'path/ruby'
-
-plugins:
-  - rubocop-rspec_rails

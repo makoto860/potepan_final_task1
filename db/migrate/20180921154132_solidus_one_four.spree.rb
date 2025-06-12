@@ -12,330 +12,329 @@ class SolidusOneFour < ActiveRecord::Migration[5.0]
     # but spree_api depends on it existing. This defininition comes from solidus_auth_devise's first migration,
     # and creates a table equivolent to it
     create_table 'spree_users', force: true do |t|
-      t.string   'crypted_password', limit: 128
-      t.string   'salt', limit: 128
-      t.string   'email'
-      t.string   'remember_token'
-      t.string   'remember_token_expires_at'
-      t.string   'persistence_token'
-      t.string   'single_access_token'
-      t.string   'perishable_token'
-      t.integer  'login_count',        default: 0, null: false
-      t.integer  'failed_login_count', default: 0, null: false
-      t.datetime 'last_request_at'
-      t.datetime 'current_login_at'
-      t.datetime 'last_login_at'
-      t.string   'current_login_ip'
-      t.string   'last_login_ip'
-      t.string   'login'
-      t.integer  'ship_address_id'
-      t.integer  'bill_address_id'
-      t.datetime 'created_at', null: false, precision: 6
-      t.datetime 'updated_at', null: false, precision: 6
-      t.string   'openid_identifier'
+      t.string   "crypted_password", limit: 128
+      t.string   "salt", limit: 128
+      t.string   "email"
+      t.string   "remember_token"
+      t.string   "remember_token_expires_at"
+      t.string   "persistence_token"
+      t.string   "single_access_token"
+      t.string   "perishable_token"
+      t.integer  "login_count",        default: 0, null: false
+      t.integer  "failed_login_count", default: 0, null: false
+      t.datetime "last_request_at"
+      t.datetime "current_login_at"
+      t.datetime "last_login_at"
+      t.string   "current_login_ip"
+      t.string   "last_login_ip"
+      t.string   "login"
+      t.integer  "ship_address_id"
+      t.integer  "bill_address_id"
+      t.datetime "created_at", null: false, precision: 6
+      t.datetime "updated_at", null: false, precision: 6
+      t.string   "openid_identifier"
     end
 
-    create_table 'friendly_id_slugs', force: :cascade do |t|
-      t.string 'slug', null: false
-      t.integer 'sluggable_id', null: false
-      t.string 'sluggable_type', limit: 50
-      t.string 'scope'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index %w[slug sluggable_type scope],
-              name: 'index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope', unique: true
-      t.index %w[slug sluggable_type], name: 'index_friendly_id_slugs_on_slug_and_sluggable_type'
-      t.index ['sluggable_id'], name: 'index_friendly_id_slugs_on_sluggable_id'
-      t.index ['sluggable_type'], name: 'index_friendly_id_slugs_on_sluggable_type'
+    create_table "friendly_id_slugs", force: :cascade do |t|
+      t.string "slug", null: false
+      t.integer "sluggable_id", null: false
+      t.string "sluggable_type", limit: 50
+      t.string "scope"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["slug", "sluggable_type", "scope"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope", unique: true
+      t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type"
+      t.index ["sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_id"
+      t.index ["sluggable_type"], name: "index_friendly_id_slugs_on_sluggable_type"
     end
 
-    create_table 'spree_addresses', force: :cascade do |t|
-      t.string 'firstname'
-      t.string 'lastname'
-      t.string 'address1'
-      t.string 'address2'
-      t.string 'city'
-      t.string 'zipcode'
-      t.string 'phone'
-      t.string 'state_name'
-      t.string 'alternative_phone'
-      t.string 'company'
-      t.integer 'state_id'
-      t.integer 'country_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index ['country_id'], name: 'index_spree_addresses_on_country_id'
-      t.index ['firstname'], name: 'index_addresses_on_firstname'
-      t.index ['lastname'], name: 'index_addresses_on_lastname'
-      t.index ['state_id'], name: 'index_spree_addresses_on_state_id'
+    create_table "spree_addresses", force: :cascade do |t|
+      t.string "firstname"
+      t.string "lastname"
+      t.string "address1"
+      t.string "address2"
+      t.string "city"
+      t.string "zipcode"
+      t.string "phone"
+      t.string "state_name"
+      t.string "alternative_phone"
+      t.string "company"
+      t.integer "state_id"
+      t.integer "country_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["country_id"], name: "index_spree_addresses_on_country_id"
+      t.index ["firstname"], name: "index_addresses_on_firstname"
+      t.index ["lastname"], name: "index_addresses_on_lastname"
+      t.index ["state_id"], name: "index_spree_addresses_on_state_id"
     end
 
-    create_table 'spree_adjustment_reasons', force: :cascade do |t|
-      t.string 'name'
-      t.string 'code'
-      t.boolean 'active', default: true
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index ['active'], name: 'index_spree_adjustment_reasons_on_active'
-      t.index ['code'], name: 'index_spree_adjustment_reasons_on_code'
+    create_table "spree_adjustment_reasons", force: :cascade do |t|
+      t.string "name"
+      t.string "code"
+      t.boolean "active", default: true
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["active"], name: "index_spree_adjustment_reasons_on_active"
+      t.index ["code"], name: "index_spree_adjustment_reasons_on_code"
     end
 
-    create_table 'spree_adjustments', force: :cascade do |t|
-      t.string 'source_type'
-      t.integer 'source_id'
-      t.string 'adjustable_type'
-      t.integer 'adjustable_id', null: false
-      t.decimal 'amount', precision: 10, scale: 2
-      t.string 'label'
-      t.boolean 'eligible', default: true
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.integer 'order_id', null: false
-      t.boolean 'included', default: false
-      t.integer 'promotion_code_id'
-      t.integer 'adjustment_reason_id'
-      t.boolean 'finalized', default: false, null: false
-      t.index %w[adjustable_id adjustable_type], name: 'index_spree_adjustments_on_adjustable_id_and_adjustable_type'
-      t.index ['adjustable_id'], name: 'index_adjustments_on_order_id'
-      t.index ['eligible'], name: 'index_spree_adjustments_on_eligible'
-      t.index ['order_id'], name: 'index_spree_adjustments_on_order_id'
-      t.index ['promotion_code_id'], name: 'index_spree_adjustments_on_promotion_code_id'
-      t.index %w[source_id source_type], name: 'index_spree_adjustments_on_source_id_and_source_type'
+    create_table "spree_adjustments", force: :cascade do |t|
+      t.string "source_type"
+      t.integer "source_id"
+      t.string "adjustable_type"
+      t.integer "adjustable_id", null: false
+      t.decimal "amount", precision: 10, scale: 2
+      t.string "label"
+      t.boolean "eligible", default: true
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.integer "order_id", null: false
+      t.boolean "included", default: false
+      t.integer "promotion_code_id"
+      t.integer "adjustment_reason_id"
+      t.boolean "finalized", default: false, null: false
+      t.index ["adjustable_id", "adjustable_type"], name: "index_spree_adjustments_on_adjustable_id_and_adjustable_type"
+      t.index ["adjustable_id"], name: "index_adjustments_on_order_id"
+      t.index ["eligible"], name: "index_spree_adjustments_on_eligible"
+      t.index ["order_id"], name: "index_spree_adjustments_on_order_id"
+      t.index ["promotion_code_id"], name: "index_spree_adjustments_on_promotion_code_id"
+      t.index ["source_id", "source_type"], name: "index_spree_adjustments_on_source_id_and_source_type"
     end
 
-    create_table 'spree_assets', force: :cascade do |t|
-      t.string 'viewable_type'
-      t.integer 'viewable_id'
-      t.integer 'attachment_width'
-      t.integer 'attachment_height'
-      t.integer 'attachment_file_size'
-      t.integer 'position'
-      t.string 'attachment_content_type'
-      t.string 'attachment_file_name'
-      t.string 'type', limit: 75
-      t.datetime 'attachment_updated_at'
-      t.text 'alt'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index ['viewable_id'], name: 'index_assets_on_viewable_id'
-      t.index %w[viewable_type type], name: 'index_assets_on_viewable_type_and_type'
+    create_table "spree_assets", force: :cascade do |t|
+      t.string "viewable_type"
+      t.integer "viewable_id"
+      t.integer "attachment_width"
+      t.integer "attachment_height"
+      t.integer "attachment_file_size"
+      t.integer "position"
+      t.string "attachment_content_type"
+      t.string "attachment_file_name"
+      t.string "type", limit: 75
+      t.datetime "attachment_updated_at"
+      t.text "alt"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["viewable_id"], name: "index_assets_on_viewable_id"
+      t.index ["viewable_type", "type"], name: "index_assets_on_viewable_type_and_type"
     end
 
-    create_table 'spree_calculators', force: :cascade do |t|
-      t.string 'type'
-      t.string 'calculable_type'
-      t.integer 'calculable_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.text 'preferences'
-      t.index %w[calculable_id calculable_type], name: 'index_spree_calculators_on_calculable_id_and_calculable_type'
-      t.index %w[id type], name: 'index_spree_calculators_on_id_and_type'
+    create_table "spree_calculators", force: :cascade do |t|
+      t.string "type"
+      t.string "calculable_type"
+      t.integer "calculable_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.text "preferences"
+      t.index ["calculable_id", "calculable_type"], name: "index_spree_calculators_on_calculable_id_and_calculable_type"
+      t.index ["id", "type"], name: "index_spree_calculators_on_id_and_type"
     end
 
-    create_table 'spree_cartons', force: :cascade do |t|
-      t.string 'number'
-      t.string 'external_number'
-      t.integer 'stock_location_id'
-      t.integer 'address_id'
-      t.integer 'shipping_method_id'
-      t.string 'tracking'
-      t.datetime 'shipped_at'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.integer 'imported_from_shipment_id'
-      t.index ['external_number'], name: 'index_spree_cartons_on_external_number'
-      t.index ['imported_from_shipment_id'], name: 'index_spree_cartons_on_imported_from_shipment_id', unique: true
-      t.index ['number'], name: 'index_spree_cartons_on_number', unique: true
-      t.index ['stock_location_id'], name: 'index_spree_cartons_on_stock_location_id'
+    create_table "spree_cartons", force: :cascade do |t|
+      t.string "number"
+      t.string "external_number"
+      t.integer "stock_location_id"
+      t.integer "address_id"
+      t.integer "shipping_method_id"
+      t.string "tracking"
+      t.datetime "shipped_at"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.integer "imported_from_shipment_id"
+      t.index ["external_number"], name: "index_spree_cartons_on_external_number"
+      t.index ["imported_from_shipment_id"], name: "index_spree_cartons_on_imported_from_shipment_id", unique: true
+      t.index ["number"], name: "index_spree_cartons_on_number", unique: true
+      t.index ["stock_location_id"], name: "index_spree_cartons_on_stock_location_id"
     end
 
-    create_table 'spree_countries', force: :cascade do |t|
-      t.string 'iso_name'
-      t.string 'iso'
-      t.string 'iso3'
-      t.string 'name'
-      t.integer 'numcode'
-      t.boolean 'states_required', default: false
-      t.datetime 'updated_at', precision: 6
-      t.datetime 'created_at', precision: 6
-      t.index ['iso'], name: 'index_spree_countries_on_iso'
+    create_table "spree_countries", force: :cascade do |t|
+      t.string "iso_name"
+      t.string "iso"
+      t.string "iso3"
+      t.string "name"
+      t.integer "numcode"
+      t.boolean "states_required", default: false
+      t.datetime "updated_at", precision: 6
+      t.datetime "created_at", precision: 6
+      t.index ["iso"], name: "index_spree_countries_on_iso"
     end
 
-    create_table 'spree_credit_cards', force: :cascade do |t|
-      t.string 'month'
-      t.string 'year'
-      t.string 'cc_type'
-      t.string 'last_digits'
-      t.string 'gateway_customer_profile_id'
-      t.string 'gateway_payment_profile_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.string 'name'
-      t.integer 'user_id'
-      t.integer 'payment_method_id'
-      t.boolean 'default', default: false, null: false
-      t.integer 'address_id'
-      t.index ['payment_method_id'], name: 'index_spree_credit_cards_on_payment_method_id'
-      t.index ['user_id'], name: 'index_spree_credit_cards_on_user_id'
+    create_table "spree_credit_cards", force: :cascade do |t|
+      t.string "month"
+      t.string "year"
+      t.string "cc_type"
+      t.string "last_digits"
+      t.string "gateway_customer_profile_id"
+      t.string "gateway_payment_profile_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.string "name"
+      t.integer "user_id"
+      t.integer "payment_method_id"
+      t.boolean "default", default: false, null: false
+      t.integer "address_id"
+      t.index ["payment_method_id"], name: "index_spree_credit_cards_on_payment_method_id"
+      t.index ["user_id"], name: "index_spree_credit_cards_on_user_id"
     end
 
-    create_table 'spree_customer_returns', force: :cascade do |t|
-      t.string 'number'
-      t.integer 'stock_location_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
+    create_table "spree_customer_returns", force: :cascade do |t|
+      t.string "number"
+      t.integer "stock_location_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
     end
 
-    create_table 'spree_inventory_units', force: :cascade do |t|
-      t.string 'state'
-      t.integer 'variant_id'
-      t.integer 'order_id'
-      t.integer 'shipment_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.boolean 'pending', default: true
-      t.integer 'line_item_id'
-      t.integer 'carton_id'
-      t.index ['carton_id'], name: 'index_spree_inventory_units_on_carton_id'
-      t.index ['line_item_id'], name: 'index_spree_inventory_units_on_line_item_id'
-      t.index ['order_id'], name: 'index_inventory_units_on_order_id'
-      t.index ['shipment_id'], name: 'index_inventory_units_on_shipment_id'
-      t.index ['variant_id'], name: 'index_inventory_units_on_variant_id'
+    create_table "spree_inventory_units", force: :cascade do |t|
+      t.string "state"
+      t.integer "variant_id"
+      t.integer "order_id"
+      t.integer "shipment_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.boolean "pending", default: true
+      t.integer "line_item_id"
+      t.integer "carton_id"
+      t.index ["carton_id"], name: "index_spree_inventory_units_on_carton_id"
+      t.index ["line_item_id"], name: "index_spree_inventory_units_on_line_item_id"
+      t.index ["order_id"], name: "index_inventory_units_on_order_id"
+      t.index ["shipment_id"], name: "index_inventory_units_on_shipment_id"
+      t.index ["variant_id"], name: "index_inventory_units_on_variant_id"
     end
 
-    create_table 'spree_line_item_actions', force: :cascade do |t|
-      t.integer 'line_item_id', null: false
-      t.integer 'action_id', null: false
-      t.integer 'quantity', default: 0
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index ['action_id'], name: 'index_spree_line_item_actions_on_action_id'
-      t.index ['line_item_id'], name: 'index_spree_line_item_actions_on_line_item_id'
+    create_table "spree_line_item_actions", force: :cascade do |t|
+      t.integer "line_item_id", null: false
+      t.integer "action_id", null: false
+      t.integer "quantity", default: 0
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["action_id"], name: "index_spree_line_item_actions_on_action_id"
+      t.index ["line_item_id"], name: "index_spree_line_item_actions_on_line_item_id"
     end
 
-    create_table 'spree_line_items', force: :cascade do |t|
-      t.integer 'variant_id'
-      t.integer 'order_id'
-      t.integer 'quantity', null: false
-      t.decimal 'price', precision: 10, scale: 2, null: false
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.string 'currency'
-      t.decimal 'cost_price', precision: 10, scale: 2
-      t.integer 'tax_category_id'
-      t.decimal 'adjustment_total', precision: 10, scale: 2, default: '0.0'
-      t.decimal 'additional_tax_total', precision: 10, scale: 2, default: '0.0'
-      t.decimal 'promo_total', precision: 10, scale: 2, default: '0.0'
-      t.decimal 'included_tax_total', precision: 10, scale: 2, default: '0.0', null: false
-      t.index ['order_id'], name: 'index_spree_line_items_on_order_id'
-      t.index ['variant_id'], name: 'index_spree_line_items_on_variant_id'
+    create_table "spree_line_items", force: :cascade do |t|
+      t.integer "variant_id"
+      t.integer "order_id"
+      t.integer "quantity", null: false
+      t.decimal "price", precision: 10, scale: 2, null: false
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.string "currency"
+      t.decimal "cost_price", precision: 10, scale: 2
+      t.integer "tax_category_id"
+      t.decimal "adjustment_total", precision: 10, scale: 2, default: "0.0"
+      t.decimal "additional_tax_total", precision: 10, scale: 2, default: "0.0"
+      t.decimal "promo_total", precision: 10, scale: 2, default: "0.0"
+      t.decimal "included_tax_total", precision: 10, scale: 2, default: "0.0", null: false
+      t.index ["order_id"], name: "index_spree_line_items_on_order_id"
+      t.index ["variant_id"], name: "index_spree_line_items_on_variant_id"
     end
 
-    create_table 'spree_log_entries', force: :cascade do |t|
-      t.string 'source_type'
-      t.integer 'source_id'
-      t.text 'details'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index %w[source_id source_type], name: 'index_spree_log_entries_on_source_id_and_source_type'
+    create_table "spree_log_entries", force: :cascade do |t|
+      t.string "source_type"
+      t.integer "source_id"
+      t.text "details"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["source_id", "source_type"], name: "index_spree_log_entries_on_source_id_and_source_type"
     end
 
-    create_table 'spree_option_type_prototypes', force: :cascade do |t|
-      t.integer 'prototype_id'
-      t.integer 'option_type_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
+    create_table "spree_option_type_prototypes", force: :cascade do |t|
+      t.integer "prototype_id"
+      t.integer "option_type_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
     end
 
-    create_table 'spree_option_types', force: :cascade do |t|
-      t.string 'name', limit: 100
-      t.string 'presentation', limit: 100
-      t.integer 'position', default: 0, null: false
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index ['position'], name: 'index_spree_option_types_on_position'
+    create_table "spree_option_types", force: :cascade do |t|
+      t.string "name", limit: 100
+      t.string "presentation", limit: 100
+      t.integer "position", default: 0, null: false
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["position"], name: "index_spree_option_types_on_position"
     end
 
-    create_table 'spree_option_values', force: :cascade do |t|
-      t.integer 'position'
-      t.string 'name'
-      t.string 'presentation'
-      t.integer 'option_type_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index ['option_type_id'], name: 'index_spree_option_values_on_option_type_id'
-      t.index ['position'], name: 'index_spree_option_values_on_position'
+    create_table "spree_option_values", force: :cascade do |t|
+      t.integer "position"
+      t.string "name"
+      t.string "presentation"
+      t.integer "option_type_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["option_type_id"], name: "index_spree_option_values_on_option_type_id"
+      t.index ["position"], name: "index_spree_option_values_on_position"
     end
 
-    create_table 'spree_option_values_variants', force: :cascade do |t|
-      t.integer 'variant_id'
-      t.integer 'option_value_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index %w[variant_id option_value_id], name: 'index_option_values_variants_on_variant_id_and_option_value_id'
-      t.index ['variant_id'], name: 'index_spree_option_values_variants_on_variant_id'
+    create_table "spree_option_values_variants", force: :cascade do |t|
+      t.integer "variant_id"
+      t.integer "option_value_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["variant_id", "option_value_id"], name: "index_option_values_variants_on_variant_id_and_option_value_id"
+      t.index ["variant_id"], name: "index_spree_option_values_variants_on_variant_id"
     end
 
-    create_table 'spree_order_mutexes', force: :cascade do |t|
-      t.integer 'order_id', null: false
-      t.datetime 'created_at', precision: 6
-      t.index ['order_id'], name: 'index_spree_order_mutexes_on_order_id', unique: true
+    create_table "spree_order_mutexes", force: :cascade do |t|
+      t.integer "order_id", null: false
+      t.datetime "created_at", precision: 6
+      t.index ["order_id"], name: "index_spree_order_mutexes_on_order_id", unique: true
     end
 
-    create_table 'spree_orders', force: :cascade do |t|
-      t.string 'number', limit: 32
-      t.decimal 'item_total', precision: 10, scale: 2, default: '0.0', null: false
-      t.decimal 'total', precision: 10, scale: 2, default: '0.0', null: false
-      t.string 'state'
-      t.decimal 'adjustment_total', precision: 10, scale: 2, default: '0.0', null: false
-      t.integer 'user_id'
-      t.datetime 'completed_at'
-      t.integer 'bill_address_id'
-      t.integer 'ship_address_id'
-      t.decimal 'payment_total', precision: 10, scale: 2, default: '0.0'
-      t.string 'shipment_state'
-      t.string 'payment_state'
-      t.string 'email'
-      t.text 'special_instructions'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.string 'currency'
-      t.string 'last_ip_address'
-      t.integer 'created_by_id'
-      t.decimal 'shipment_total', precision: 10, scale: 2, default: '0.0', null: false
-      t.decimal 'additional_tax_total', precision: 10, scale: 2, default: '0.0'
-      t.decimal 'promo_total', precision: 10, scale: 2, default: '0.0'
-      t.string 'channel', default: 'spree'
-      t.decimal 'included_tax_total', precision: 10, scale: 2, default: '0.0', null: false
-      t.integer 'item_count', default: 0
-      t.integer 'approver_id'
-      t.datetime 'approved_at'
-      t.boolean 'confirmation_delivered', default: false
-      t.string 'guest_token'
-      t.datetime 'canceled_at'
-      t.integer 'canceler_id'
-      t.integer 'store_id'
-      t.string 'approver_name'
-      t.boolean 'frontend_viewable', default: true, null: false
-      t.index ['approver_id'], name: 'index_spree_orders_on_approver_id'
-      t.index ['bill_address_id'], name: 'index_spree_orders_on_bill_address_id'
-      t.index ['completed_at'], name: 'index_spree_orders_on_completed_at'
-      t.index ['created_by_id'], name: 'index_spree_orders_on_created_by_id'
-      t.index ['guest_token'], name: 'index_spree_orders_on_guest_token'
-      t.index ['number'], name: 'index_spree_orders_on_number'
-      t.index ['ship_address_id'], name: 'index_spree_orders_on_ship_address_id'
-      t.index %w[user_id created_by_id], name: 'index_spree_orders_on_user_id_and_created_by_id'
-      t.index ['user_id'], name: 'index_spree_orders_on_user_id'
+    create_table "spree_orders", force: :cascade do |t|
+      t.string "number", limit: 32
+      t.decimal "item_total", precision: 10, scale: 2, default: "0.0", null: false
+      t.decimal "total", precision: 10, scale: 2, default: "0.0", null: false
+      t.string "state"
+      t.decimal "adjustment_total", precision: 10, scale: 2, default: "0.0", null: false
+      t.integer "user_id"
+      t.datetime "completed_at"
+      t.integer "bill_address_id"
+      t.integer "ship_address_id"
+      t.decimal "payment_total", precision: 10, scale: 2, default: "0.0"
+      t.string "shipment_state"
+      t.string "payment_state"
+      t.string "email"
+      t.text "special_instructions"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.string "currency"
+      t.string "last_ip_address"
+      t.integer "created_by_id"
+      t.decimal "shipment_total", precision: 10, scale: 2, default: "0.0", null: false
+      t.decimal "additional_tax_total", precision: 10, scale: 2, default: "0.0"
+      t.decimal "promo_total", precision: 10, scale: 2, default: "0.0"
+      t.string "channel", default: "spree"
+      t.decimal "included_tax_total", precision: 10, scale: 2, default: "0.0", null: false
+      t.integer "item_count", default: 0
+      t.integer "approver_id"
+      t.datetime "approved_at"
+      t.boolean "confirmation_delivered", default: false
+      t.string "guest_token"
+      t.datetime "canceled_at"
+      t.integer "canceler_id"
+      t.integer "store_id"
+      t.string "approver_name"
+      t.boolean "frontend_viewable", default: true, null: false
+      t.index ["approver_id"], name: "index_spree_orders_on_approver_id"
+      t.index ["bill_address_id"], name: "index_spree_orders_on_bill_address_id"
+      t.index ["completed_at"], name: "index_spree_orders_on_completed_at"
+      t.index ["created_by_id"], name: "index_spree_orders_on_created_by_id"
+      t.index ["guest_token"], name: "index_spree_orders_on_guest_token"
+      t.index ["number"], name: "index_spree_orders_on_number"
+      t.index ["ship_address_id"], name: "index_spree_orders_on_ship_address_id"
+      t.index ["user_id", "created_by_id"], name: "index_spree_orders_on_user_id_and_created_by_id"
+      t.index ["user_id"], name: "index_spree_orders_on_user_id"
     end
 
-    create_table 'spree_orders_promotions', force: :cascade do |t|
-      t.integer 'order_id'
-      t.integer 'promotion_id'
-      t.integer 'promotion_code_id'
-      t.datetime 'created_at', precision: 6
-      t.datetime 'updated_at', precision: 6
-      t.index %w[order_id promotion_id], name: 'index_spree_orders_promotions_on_order_id_and_promotion_id'
-      t.index ['promotion_code_id'], name: 'index_spree_orders_promotions_on_promotion_code_id'
+    create_table "spree_orders_promotions", force: :cascade do |t|
+      t.integer "order_id"
+      t.integer "promotion_id"
+      t.integer "promotion_code_id"
+      t.datetime "created_at", precision: 6
+      t.datetime "updated_at", precision: 6
+      t.index ["order_id", "promotion_id"], name: "index_spree_orders_promotions_on_order_id_and_promotion_id"
+      t.index ["promotion_code_id"], name: "index_spree_orders_promotions_on_promotion_code_id"
     end
 
     create_table 'spree_payment_capture_events', force: :cascade do |t|

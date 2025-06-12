@@ -6,8 +6,10 @@ Spree.config do |config|
 
   # Default currency for new sites
   config.currency = "USD"
+
   # from address for transactional emails
   config.mails_from = "store@example.com"
+
   # Uncomment to stop tracking inventory levels in the application
   # config.track_inventory_levels = false
 
@@ -20,11 +22,13 @@ Spree.config do |config|
   config.image_attachment_module = 'Spree::Image::ActiveStorageAttachment'
   config.taxon_attachment_module = 'Spree::Taxon::ActiveStorageAttachment'
 
+
   # Permission Sets:
 
   # Uncomment and customize the following line to add custom permission sets
   # to a custom users role:
   # config.roles.assign_permissions :role_name, ['Spree::PermissionSets::CustomPermissionSet']
+
 
   # Frontend:
 
@@ -33,6 +37,7 @@ Spree.config do |config|
 
   # Template to use when rendering layout
   # config.layout = "spree/layouts/spree_application"
+
 
   # Admin:
 

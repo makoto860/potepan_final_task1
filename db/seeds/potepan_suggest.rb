@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 [
   'apache',
   'apache for women',
@@ -21,7 +19,7 @@
   'RUBY ON RAILS',
   'RUBY ON RAILS bag',
   'RUBY ON RAILS t-shirt',
-  'TOTE'
+  'TOTE',
 ].each do |keyword|
   Suggest.create!(keyword: keyword)
 end

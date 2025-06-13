@@ -3,7 +3,7 @@
 module Potepan
   class ProductsController < ApplicationController
     def show
-      @product = Spree::Product.find_by(params[:id])
+      @product = Spree::Product.find(params[:id])
     end
   end
 end

@@ -11,6 +11,10 @@ AllCops:
   NewCops: enable
   Exclude:
     - 'db/**/*'
+    - 'db/samples/assets.rb'
+    - 'db/samples/products.rb'
+    - 'db/samples/taxons.rb'
+    - 'db/samples/variants.rb'
     - 'bin/**/*'
     - 'log/**/*'
     - 'tmp/**/*'

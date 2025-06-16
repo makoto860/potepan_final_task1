@@ -24,12 +24,5 @@ RSpec.describe "商品詳細ページ", type: :request do
     it '正常に価格が取得できていること' do
       expect(response.body).to include product.display_price.to_s
     end
-
-    #  describe "GET potepan/products#show" do
-    #    it "work" do
-    #        expect(response).to be_successful
-    #        expect(response).to have_http_status 200
-    #    end
-    #  end
   end
 end

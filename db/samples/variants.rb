@@ -96,7 +96,9 @@ masters = {
     cost_price: 17
   }
 }
+
 Spree::Variant.create!(variants)
+
 masters.each do |product, variant_attrs|
   product.master.update!(variant_attrs)
 end

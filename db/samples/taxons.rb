@@ -118,6 +118,7 @@ taxons = [
     ]
   }
 ]
+
 taxons.each do |taxon_attrs|
   if taxon_attrs[:parent]
     taxon_attrs[:parent] = Spree::Taxon.find_by!(name: taxon_attrs[:parent])

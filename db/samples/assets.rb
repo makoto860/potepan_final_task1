@@ -99,6 +99,7 @@ products[:solidus_girly].reload.variants.each do |variant|
     variant.images.create!(attachment: f)
   end
 end
+
 images.each do |variant, attachments|
   puts "Loading images for #{variant.product.name}"
   attachments.each do |attachment|

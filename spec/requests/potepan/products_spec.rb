@@ -1,11 +1,8 @@
-# frozen_string_literal: true
-
 require 'rails_helper'
-require 'spree/testing_support/factories'
 
 RSpec.describe "商品詳細ページ", type: :request do
-  let!(:product) { create(:product) }
-  let!(:image) { create(:image) }
+  let(:product) { create(:product) }
+  let(:image) { create(:image) }
 
   describe "GET /products/:id" do
     before do

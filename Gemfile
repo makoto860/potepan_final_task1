@@ -54,11 +54,9 @@ group :development, :test do
   gem 'spring-commands-rspec'
 
   gem 'rubocop', require: false
-  gem 'rubocop-factory_bot'
   gem 'rubocop-rails', require: false
   gem 'rubocop-rspec'
   gem 'rubocop-airbnb'
-  gem 'rubocop-performance'
   gem 'rubocop-rspec_rails'
 end
 

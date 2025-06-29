@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "商品詳細ページ", type: :request do
+RSpec.describe "Products", type: :request do
   let(:product) { create(:product) }
   let(:image) { create(:image) }
 

@@ -5,4 +5,7 @@ Rails.application.routes.draw do
   resources :cart, only: :index, controller: 'cart'
 
   resources :products, only: [:show]
+
+  resources :categories, only: [:show]
+  #categories/:taxon_idにする
 end

@@ -1,3 +1,4 @@
+<h1>categories/show.html.erb</h1>
 <div class="CategoriesContainer">
   <ul class="Breadcrumb">
     <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
@@ -19,6 +20,8 @@
   </ul>
 
   <h1>商品のリンク先にそれぞれ遷移</h1>
+
+  <h1>親のリンク先,子のリンク先</h1>
 
   <h1>商品の画像、名前、値段をそれぞれ表示</h1>
 
@@ -98,5 +101,6 @@
         </a>
       </li>
     </ul>
+    <%= render partial: 'products/product', collection: @products %>
   </section>
 </div>

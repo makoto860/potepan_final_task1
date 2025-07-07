@@ -1,2 +1,16 @@
-<h1>_product.html.erbの部分</h1>
-<h1>商品一覧</h1>
+<li class="CategoryProduct">
+  <%= link_to product_path(product.id) do %>
+
+    <%= image_tag product.images.first.attachment(:product), class: 'CategoryProduct__image' %>
+
+    <p class="CategoryProduct__name">
+      <%= product.name %>
+    </p>
+
+    <span class="CategoryProduct__price">
+      <%= product.display_price %>
+    </span>
+
+  <% end %>
+
+</li>

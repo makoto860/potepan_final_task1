@@ -14,6 +14,11 @@
   display: flex;
 }
 
+ul {
+  margin: 0;
+  padding: 0;
+}
+
 .Breadcrumb__item--link {
   text-decoration: underline;
 }
@@ -41,10 +46,6 @@ ul li {
   margin-right: 10px;
 }
 
-:after, :before {
-  box-sizing: border-box;
-}
-
 .CategoriesTitle {
   font-size: 28px;
   font-weight: 700;
@@ -54,6 +55,10 @@ ul li {
 h1 {
   font-family: 'Oxygen', sans-serif;
   color: #252525;
+}
+
+h1 {
+  line-height: 1.1;
 }
 
 section {
@@ -98,4 +103,9 @@ p {
   font-size: 18px;
   font-weight: 700;
   line-height: 26px;
+}
+
+//横並びにのテスト用
+.test {
+  display: flex;
 }

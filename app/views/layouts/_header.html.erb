@@ -1,5 +1,4 @@
-<h1>リンク先の設定</h1>
-<h1>views/layouts/_header.html.erb</h1>
+<h1>layouts/_header.html.erbの部分</h1>
 <div class="Header">
   <nav class="NavigationBar" role="navigation">
     <div class="Container HeaderContainer">
@@ -9,45 +8,51 @@
         <% end %>
 
         <ul class="NavigationMenuList">
-          <li class="NavigationMenuList__item">服</li>
-          <li class="NavigationMenuList__item">帽子</li>
-          <li class="NavigationMenuList__item">バッグ</li>
-          <li class="NavigationMenuList__item">マグ</li>
+          <a class="NavigationMenuList__item" href="/categories/3">
+            <li>服</li>
+          </a>
+
+          <a class="NavigationMenuList__item" href="/categories/4">
+            <li>帽子</li>
+          </a>
+
+          <a class="NavigationMenuList__item" href="/categories/5">
+            <li>バッグ</li>
+          </a>
+
+          <a class="NavigationMenuList__item" href="/categories/6">
+            <li>マグ</li>
+          </a>
         </ul>
       </div>
 
       <div class="NavigationBar__icons">
         <ul class="NavigationIconList">
           <li class="NavigationIconList__item NavigationIconList__item--search">
-            <a
-              href="javascript:void(0)"
-              class="NavigationIconWrapper dropdown-toggle"
-              data-toggle="dropdown"
-            >
-              <%= image_tag("icons/black-color-search.svg", class: "NavigationIconWrapper__icon NavigationIconWrapper__icon--closed") %>
+            <a href="javascript:void(0)" class="NavigationIconWrapper dropdown-toggle" data-toggle="dropdown">
+              <img class="NavigationIconWrapper__icon NavigationIconWrapper__icon--closed" src="/assets/icons/black-color-search-c2d7f1ed03997b0dfca0468d90aa8f23071e8d11ac9bd7f1b0a8e7ae68b45abe.svg">
               <span class="NavigationIconWrapper__label">見つける</span>
             </a>
 
             <div class="NavigationSearchForm">
-              <input
-                class="NavigationSearchForm__input dropdown-menu"
-                placeholder="お探しですか？"
-              >
+              <input class="NavigationSearchForm__input dropdown-menu" placeholder="お探しですか？">
 
               <div class="NavigationSearchForm__icon-wrapper">
-                <%= image_tag("icons/white-color-search.svg", class: "NavigationIconWrapper__icon NavigationSearchForm__icon") %>
+                <img class="NavigationIconWrapper__icon NavigationSearchForm__icon" src="/assets/icons/white-color-search-be1a63df76bb56add0fc256c007e10f32240f3e8f17a07160e96081d3b90d5da.svg">
               </div>
             </div>
           </li>
 
           <li class="NavigationIconList__item">
-            <%= link_to cart_index_path, class: "NavigationIconWrapper" do %>
-              <%= image_tag("icons/cart.svg", class: "NavigationIconWrapper__icon") %>
+            <a class="NavigationIconWrapper" href="/cart">
+              <img class="NavigationIconWrapper__icon" src="/assets/icons/cart-18e484556a8f1273a22b1bdfc92c0db4cac8b86537fe97bd0491a65d0dec658e.svg">
               <span class="NavigationIconWrapper__label">カート</span>
-            <% end %>
+            </a>
           </li>
         </ul>
+
       </div>
+
     </div>
   </nav>
 </div>

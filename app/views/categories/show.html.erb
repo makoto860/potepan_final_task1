@@ -1,34 +1,8 @@
 <% provide(:title, @taxon.name) %>
-<h1>categories/show.html.erb</h1>
+
 <div class="CategoriesContainer">
-  <ul class="Breadcrumb">
-    <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
-      ホーム
-    </a>
 
-    <li class="Breadcrumb__item">
-      <a class="Breadcrumb__item Breadcrumb__item--link" href="/categories/3">服</a>
-    </li>
-
-    <li>
-      親のリンク先
-    </li>
-
-    <li>
-      子のリンク先
-    </li>
-
-  </ul>
-
-  <h1>----------------------------------------------</h1>
-
-  <h1>親のリンク先,子のリンク先</h1>
-
-  <h1>----------------------------------------------</h1>
-
-  <h1 class="CategoriesTitle">服</h1>
-  <h1>views/products/_product.html.erbの部分</h1>
-  <h1>商品一覧</h1>
+  <%= render 'shared/breadcrumb', show_name: @taxon.name %>
 
   <section class="CategoryProducts">
     <ul class="CategoryProducts__list">

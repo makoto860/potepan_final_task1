@@ -1,1 +1,6 @@
-<h1>categories/_taxonomy.html.erb</h1>
+<h1>categories/_taxonomy.html.erbの部分</h1>
+<h1>ここにtaxonomy.nameを表示する</h1>
+<%= link_to product_path(taxonomy.id) do %>
+  <%= taxonomy.name %>
+<% end %>
+<h1>NameError in Products#show, エラー箇所undefined local variable or method `taxonomy' for an instance of</h1>

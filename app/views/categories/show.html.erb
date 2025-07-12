@@ -1,6 +1,10 @@
 <% provide(:title, @taxon.name) %>
 
+<h1>categories/show.html.erbの部分</h1>
+
 <div class="CategoriesContainer">
+
+  <%= render 'categories/panel_nest', panel_name: '親のカテゴリー', panel_items: @taxonomies %>
 
   <%= render 'shared/category_page_breadcrumb', show_name: @taxon.name %>
 

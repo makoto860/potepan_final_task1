@@ -1,12 +1,15 @@
 # -*- mode: dockerfile -*-
+
 FROM ruby:3.3.3
 
 WORKDIR /potepanec
 
 RUN apt-get update                                                                                                                      \
+  && apt-get install \
   && apt-get -y install                                                                                                                    \
     openssl                                                                                                                             \
     lsb-release                                                                                                                         \
+    vim \
   && curl -sL https://deb.nodesource.com/setup_18.x -o nodesource_setup.sh                                                              \
   && bash nodesource_setup.sh                                                                                                           \
   && wget --quiet -O - /tmp/pubkey.gpg https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -                                         \

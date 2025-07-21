@@ -2,12 +2,16 @@
 <br>
 <br>
 
-<h1>shared/_product_page_breadcrumbの部分</h1>
+<h1>shared/_product_page_breadcrumb.html.erbの部分</h1>
 
-<h1>ホーム/親のカテゴリー/子のカテゴリー/商品名で表示できる</h1>
+<ul class="Breadcrumb">
+  <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
+    ホーム
+  </a>
 
-<h1>商品名はshow_nameで作成、  @product.name</h1>
+  <%= render 'shared/collection_taxon', @taxons %>
 
-<h1>ホーム/服:/シャツ/商品名:<%= show_name %></h1>
-
-<h1>ホーム/ / /<%= show_name %></h1>
+  <li class="Breadcrumb__item" aria-current="page">
+    <%= @product.name %>
+  </li>
+</ul>

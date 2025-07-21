@@ -4,11 +4,12 @@
 
 <div class="CategoriesContainer">
 
-  <%= render 'categories/panel_nest', panel_name: '親のカテゴリー', panel_items: @taxonomies %>
+  <%= render 'categories/products_list' %>
 
-  <%= render 'shared/category_page_breadcrumb', show_name: @taxon.name %>
+  <%= render 'shared/category_page_breadcrumb' %>
 
   <section class="CategoryProducts">
+
     <ul class="CategoryProducts__list">
       <%= render partial: 'products/product', collection: @products %>
     </ul>

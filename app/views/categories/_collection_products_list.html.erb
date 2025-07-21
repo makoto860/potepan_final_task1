@@ -1,0 +1,13 @@
+<br>
+<br>
+<br>
+
+<h1>categories/_collection_products_list.html.erbの部分</h1>
+
+<%= render 'shared/collection_taxon', @taxons %>
+
+<h1>商品の名前: <%= product.name %></h1>
+
+<%= link_to product_path(product.id) do %>
+  <h1>商品の名前のリンク: <%= product.name %></h1>
+<% end %>

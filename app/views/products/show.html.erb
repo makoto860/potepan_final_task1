@@ -2,9 +2,10 @@
 
 <h1>products/show.html.erbの部分</h1>
 
-<%= render 'shared/product_page_breadcrumb', show_name: @product.name %>
+<%= render 'shared/product_page_breadcrumb', @products %>
 
 <div class="Container ProductsContainer">
+
   <div class="ProductWrapper">
     <div class="ProductSlider">
       <div class="ProductSlider__carousel slide" data-ride="carousel">

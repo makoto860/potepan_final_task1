@@ -1,0 +1,19 @@
+<br>
+<br>
+<br>
+
+<h1>categories/_taxonomy.html.erbの部分</h1>
+<li>
+  <a href="javascript:;" data-toggle="collapse" data-target="#taxonomy_<%= taxonomy.id %>">
+    <%= taxonomy.name %>
+  </a>
+  <ul id="taxonomy_<%= taxonomy.id %>" >
+    <% taxonomy.root.leaves.each do |taxon| %>
+      <li>
+        <%= link_to category_path(taxon.id) do %>
+          <%= taxon.name %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</li>

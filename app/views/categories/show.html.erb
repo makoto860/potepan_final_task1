@@ -4,6 +4,8 @@
 
 <div class="CategoriesContainer">
 
+  <%= render partial: "taxonomy", collection: @taxonomies %>
+
   <%= render 'categories/products_list' %>
 
   <%= render 'shared/category_page_breadcrumb' %>

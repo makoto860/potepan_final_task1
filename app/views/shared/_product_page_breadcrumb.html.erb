@@ -9,13 +9,27 @@
     ホーム
   </a>
 
-  <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
-    服の時だけ服を表示する
-  </a>
+  ま<%= @taxon.parent_id %>
+  まん<%= @taxon.parent.name %>
 
-  <%= render 'shared/collection_taxon', @taxons %>
+  <% if @taxon.parent_id.present? %>
+    parent_id: <%= @taxon.parent_id %>
+    <%= link_to category_path "#" %>
+  <% else %>
+    <p><%= @taxon.name %></p>
+  <% end %>
+
+  <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
+    <%= @taxon.name %>
+  </a>
 
   <li class="Breadcrumb__item" aria-current="page">
     <%= @product.name %>
   </li>
 </ul>
+
+<% if @taxon.leaves.present? %>
+  Parent Category
+<% else %>
+  This is a top-level category.
+<% end %>

@@ -9,16 +9,6 @@
     ホーム
   </a>
 
-  ま<%= @taxon.parent_id %>
-  まん<%= @taxon.parent.name %>
-
-  <% if @taxon.parent_id.present? %>
-    parent_id: <%= @taxon.parent_id %>
-    <%= link_to category_path "#" %>
-  <% else %>
-    <p><%= @taxon.name %></p>
-  <% end %>
-
   <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
     <%= @taxon.name %>
   </a>
@@ -28,8 +18,13 @@
   </li>
 </ul>
 
-<% if @taxon.leaves.present? %>
-  Parent Category
+<% if @taxon.parent_id.to_s == "3" %>
+  <%= link_to category_path "#" %>  
+  <p><%= @taxon.parent.name %></p>
+  <p><%= @taxon.name %></p>
+  <p><%= @product.name %></p>
 <% else %>
-  This is a top-level category.
+  <%= link_to category_path "#" %>
+  <p><%= @taxon.name %></p>
+  <p><%= @product.name %></p>
 <% end %>

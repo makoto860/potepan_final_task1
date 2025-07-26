@@ -9,22 +9,19 @@
     ホーム
   </a>
 
-  <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
-    <%= @taxon.name %>
-  </a>
+  <% if @taxon.parent_id.to_s == "3" %>
+    <li class="Breadcrumb__item">
+      <a class="Breadcrumb__item Breadcrumb__item--link" href="/categories/3">
+        <%= @taxon.parent.name %>
+      </a>
+    </li>
+  <% end %>
+
+  <li class="Breadcrumb__item">
+    <%= link_to @taxon.name, category_path(@taxon.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
+  </li>
 
   <li class="Breadcrumb__item" aria-current="page">
     <%= @product.name %>
   </li>
 </ul>
-
-<% if @taxon.parent_id.to_s == "3" %>
-  <%= link_to category_path "#" %>  
-  <p><%= @taxon.parent.name %></p>
-  <p><%= @taxon.name %></p>
-  <p><%= @product.name %></p>
-<% else %>
-  <%= link_to category_path "#" %>
-  <p><%= @taxon.name %></p>
-  <p><%= @product.name %></p>
-<% end %>

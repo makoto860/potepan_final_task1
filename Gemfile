@@ -58,6 +58,10 @@ group :development, :test do
   gem 'rubocop-rspec'
   gem 'rubocop-airbnb'
   gem 'rubocop-rspec_rails'
+
+  gem 'capybara', '>= 3.26'
+  gem 'selenium-webdriver'
+  gem 'webdrivers'
 end
 
 group :development do

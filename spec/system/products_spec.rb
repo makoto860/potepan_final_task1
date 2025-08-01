@@ -20,4 +20,8 @@ RSpec.describe "商品ページ", type: :system do
     click_link taxon.name
     expect(current_path).to eq category_path(taxon.id)
   end
+
+  it '商品名が表示されていること' do
+    expect(page).to have_selector('.Breadcrumb__item', text: product.name)
+  end
 end

@@ -61,7 +61,6 @@ group :development, :test do
 
   gem 'capybara', '>= 3.26'
   gem 'selenium-webdriver'
-
 end
 
 group :development do

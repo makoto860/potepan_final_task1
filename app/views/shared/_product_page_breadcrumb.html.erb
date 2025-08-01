@@ -1,19 +1,16 @@
-<br>
-<br>
-<br>
-
-<h1>shared/_product_page_breadcrumb.html.erbの部分</h1>
-
 <ul class="Breadcrumb">
+
   <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
     ホーム
   </a>
 
   <% if @taxon.parent_id.to_s == "3" %>
     <li class="Breadcrumb__item">
+
       <a class="Breadcrumb__item Breadcrumb__item--link" href="/categories/3">
         <%= @taxon.parent.name %>
       </a>
+
     </li>
   <% end %>
 

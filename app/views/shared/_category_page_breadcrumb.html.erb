@@ -4,6 +4,16 @@
     ホーム
   </a>
 
+  <% if @taxon.parent_id.to_s == "3" %>
+    <li class="Breadcrumb__item">
+
+      <a class="Breadcrumb__item Breadcrumb__item--link" href="/categories/3">
+        <%= @taxon.parent.name %>
+      </a>
+
+    </li>
+  <% end %>
+
   <li class="Breadcrumb__item">
     <a class="Breadcrumb__item Breadcrumb__item--link" href=""><%= @taxon.name %></a>
   </li>

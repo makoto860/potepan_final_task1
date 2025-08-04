@@ -7,22 +7,16 @@
         <% end %>
 
         <ul class="NavigationMenuList">
-          <a class="NavigationMenuList__item" href="/categories/3">
-            <li>服</li>
-          </a>
-
-          <a class="NavigationMenuList__item" href="/categories/4">
-            <li>帽子</li>
-          </a>
-
-          <a class="NavigationMenuList__item" href="/categories/5">
-            <li>バッグ</li>
-          </a>
-
-          <a class="NavigationMenuList__item" href="/categories/6">
-            <li>マグ</li>
-          </a>
+          <% taxonomy = Spree::Taxonomy.find_by(name: 'Categories') %>
+          <% if taxonomy.present? %>
+            <% taxonomy.root.children.each do |taxon| %>
+              <li>
+                <%= link_to taxon.name, category_path(taxon.id), class: "NavigationMenuList__item" %>
+              </li>
+            <% end %>
+          <% end %>
         </ul>
+
       </div>
 
       <div class="NavigationBar__icons">

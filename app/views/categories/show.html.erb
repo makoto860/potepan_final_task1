@@ -1,14 +1,9 @@
 <% provide(:title, @taxon.name) %>
-
 <div class="CategoriesContainer">
-
   <%= render 'shared/category_page_breadcrumb' %>
-
   <section class="CategoryProducts">
-
     <ul class="CategoryProducts__list">
       <%= render partial: 'products/product', collection: @products %>
     </ul>
   </section>
-
 </div>

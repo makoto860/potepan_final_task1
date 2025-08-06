@@ -1,8 +1,8 @@
 class HomeController < ApplicationController
   def index
-    @taxon = Spree::Taxon.find_by(params[:id])
-    @product = Spree::Product.find_by(params[:id])
-    @taxon = @product.taxons.find_by(params[:product_id])
-    @taxonomies = Spree::Taxonomy.includes(:root)
+    @taxonomies = Spree::Taxonomy.includes(root: :children).where(name: 'Categories')
+    if params[:id].present?
+      @taxon = Spree::Taxon.find(params[:id])
+    end
   end
 end

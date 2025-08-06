@@ -6,12 +6,13 @@
           <%= image_tag("common/service-logo.svg", class: "ServiceLogo") %>
         <% end %>
         <ul class="NavigationMenuList">
-          <% taxonomy = Spree::Taxonomy.find_by(name: 'Categories') %>
-          <% if taxonomy.present? %>
-            <% taxonomy.root.children.each do |taxon| %>
-              <li>
-                <%= link_to taxon.name, category_path(taxon.id), class: "NavigationMenuList__item" %>
-              </li>
+          <% if @taxonomies.present? %>
+            <% @taxonomies.each do |taxonomy| %>
+              <% taxonomy.root.children.each do |taxon| %>
+                <li>
+                  <%= link_to taxon.name, category_path(taxon.id), class: "NavigationMenuList__item" %>
+                </li>
+              <% end %>
             <% end %>
           <% end %>
         </ul>

@@ -23,7 +23,7 @@ RSpec.describe "商品ページ", type: :system do
     expect(page).to have_selector('.Breadcrumb__item', text: product.name)
   end
 
-  describe "商品ページ", do
+  describe "商品ページ" do
     context "パンくずリストのテスト" do
       let!(:taxonomy) { create(:taxonomy) }
       let!(:root_taxon) { create(:taxon, taxonomy: taxonomy) }

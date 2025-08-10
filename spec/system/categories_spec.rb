@@ -1,10 +1,7 @@
 require 'rails_helper'
 RSpec.describe "カテゴリーページ", type: :system do
-  let(:product) { create(:product) }
   let(:image) { create(:image) }
-  let(:taxon) { create(:taxon) }
   let(:product) { create(:product, taxons: [taxon]) }
-  let(:product) { create(:product, taxon_ids: taxon.id) }
   let(:parent_taxon) { create(:taxon, name: "Clothing") }
   let(:taxon) { create(:taxon, parent: parent_taxon) }
 
@@ -31,24 +28,20 @@ RSpec.describe "カテゴリーページ", type: :system do
   end
 
   describe "パンくずリストのテスト" do
-    context "Clothingがある場合" do
-      before do
-        visit category_path(taxon.id)
-      end
+    before do
+      visit category_path(taxon.id)
+    end
 
-      it "Clothingのリンクが表示すること" do
+    context "Clothingがある場合" do
+      it "Clothingのリンクが表示されること" do
         expect(page).to have_link "Clothing", href: category_path(parent_taxon.id)
       end
     end
 
-    context "Clothingではない場合" do
+    context "Clothingがない場合" do
       let(:parent_taxon) { create(:taxon) }
 
       let(:taxon) { create(:taxon, name: 'Caps, Bags, Mugs', parent: parent_taxon) }
-
-      before do
-        visit category_path(taxon.id)
-      end
 
       it 'Clothingが表示されないこと' do
         expect(page).not_to have_content('Clothing')

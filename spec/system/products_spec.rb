@@ -1,12 +1,9 @@
 require 'rails_helper'
 RSpec.describe "商品ページ", type: :system do
-  let(:product) { create(:product) }
   let(:image) { create(:image) }
-  let(:taxon) { create(:taxon) }
-  let(:product) { create(:product, taxons: [taxon]) }
   let(:product) { create(:product, taxon_ids: taxon.id) }
-  let(:parent_taxon) { create(:taxon) }
   let(:taxon) { create(:taxon, parent: parent_taxon) }
+  let(:parent_taxon) { create(:taxon) }
 
   before do
     product.images << image
@@ -24,5 +21,20 @@ RSpec.describe "商品ページ", type: :system do
 
   it '商品名が表示されていること' do
     expect(page).to have_selector('.Breadcrumb__item', text: product.name)
+  end
+
+  describe "商品ページ", do
+    context "パンくずリストのテスト" do
+      let!(:taxonomy) { create(:taxonomy) }
+      let!(:root_taxon) { create(:taxon, taxonomy: taxonomy) }
+      let!(:clothing) { create(:taxon, taxonomy: taxonomy, parent: root_taxon, name: "Clothing") }
+      let!(:taxon) { create(:taxon, taxonomy: taxonomy, parent: clothing) }
+      let!(:product) { create(:product, taxons: [taxon]) }
+
+      it "Clothingがあること" do
+        visit spree.product_path(product.id)
+        expect(page).to have_link('Clothing', href: "/products/#{id}")
+      end
+    end
   end
 end

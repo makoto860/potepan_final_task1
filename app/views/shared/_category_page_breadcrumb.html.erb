@@ -2,7 +2,6 @@
   <li class="Breadcrumb__item">
     <a class="Breadcrumb__item Breadcrumb__item--link" href="/">ホーム</a>
   </li>
-
   <% if @taxon.parent.present? && @taxon.parent.name == 'Clothing' %>
     <li class="Breadcrumb__item">
       <a class="Breadcrumb__item Breadcrumb__item--link" href="<%= category_path(@taxon.parent.id) %>">
@@ -10,12 +9,10 @@
       </a>
     </li>
   <% end %>
-
   <li class="Breadcrumb__item">
     <a class="Breadcrumb__item Breadcrumb__item--link" href=""><%= @taxon.name %></a>
   </li>
 </ul>
-
 <h1 class="CategoriesTitle">
   <%= @taxon.name %>
 </h1>

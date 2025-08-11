@@ -5,6 +5,9 @@ plugins:
   - rubocop-rspec_rails
   - rubocop-rails
 
+Layout/LineLength:
+  Max: 110
+
 AllCops:
   SuggestExtensions: false
   NewCops: enable

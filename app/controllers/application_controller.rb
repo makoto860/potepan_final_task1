@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  before_action :load_categories
   include ActiveStorage::SetCurrent
 
   protect_from_forgery with: :exception
@@ -7,6 +8,10 @@ class ApplicationController < ActionController::Base
     rescue_from Exception,                      with: :_render_500
     rescue_from ActiveRecord::RecordNotFound,   with: :_render_404
     rescue_from ActionController::RoutingError, with: :_render_404
+  end
+
+  def load_categories
+    @categories = Spree::Taxonomy.includes(root: :children).find_by(name: 'Categories')&.root&.children || []
   end
 
   def routing_error

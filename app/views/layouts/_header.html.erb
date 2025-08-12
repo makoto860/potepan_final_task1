@@ -1,44 +1,13 @@
-<div class="Header">
-  <nav class="NavigationBar" role="navigation">
-    <div class="Container HeaderContainer">
-      <div class="NavigationBar__menus">
-        <%= link_to root_path do %>
-          <%= image_tag("common/service-logo.svg", class: "ServiceLogo") %>
-        <% end %>
-        <ul class="NavigationMenuList">
-          <% if @taxonomies.present? %>
-            <% @taxonomies.each do |taxonomy| %>
-              <% taxonomy.root.children.each do |taxon| %>
-                <li>
-                  <%= link_to taxon.name, category_path(taxon.id), class: "NavigationMenuList__item" %>
-                </li>
-              <% end %>
-            <% end %>
-          <% end %>
-        </ul>
-      </div>
-      <div class="NavigationBar__icons">
-        <ul class="NavigationIconList">
-          <li class="NavigationIconList__item NavigationIconList__item--search">
-            <a href="javascript:void(0)" class="NavigationIconWrapper dropdown-toggle" data-toggle="dropdown">
-              <img class="NavigationIconWrapper__icon NavigationIconWrapper__icon--closed" src="/assets/icons/black-color-search-c2d7f1ed03997b0dfca0468d90aa8f23071e8d11ac9bd7f1b0a8e7ae68b45abe.svg">
-              <span class="NavigationIconWrapper__label">見つける</span>
-            </a>
-            <div class="NavigationSearchForm">
-              <input class="NavigationSearchForm__input dropdown-menu" placeholder="お探しですか？">
-              <div class="NavigationSearchForm__icon-wrapper">
-                <img class="NavigationIconWrapper__icon NavigationSearchForm__icon" src="/assets/icons/white-color-search-be1a63df76bb56add0fc256c007e10f32240f3e8f17a07160e96081d3b90d5da.svg">
-              </div>
-            </div>
-          </li>
-          <li class="NavigationIconList__item">
-            <a class="NavigationIconWrapper" href="/cart">
-              <img class="NavigationIconWrapper__icon" src="/assets/icons/cart-18e484556a8f1273a22b1bdfc92c0db4cac8b86537fe97bd0491a65d0dec658e.svg">
-              <span class="NavigationIconWrapper__label">カート</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+<div class="NavigationBar__menus">
+  <%= link_to root_path do %>
+    <%= image_tag("common/service-logo.svg", class: "ServiceLogo") %>
+  <% end %>
+
+  <ul>
+    <% @categories.each do |taxon| %>
+      <li><%= link_to taxon.name, category_path(taxon.id) %></li>
+    <% end %>
+  </ul>
 </div>
+
+<p>ここでClothing,Bags,Cups,Mugsを出す</p>

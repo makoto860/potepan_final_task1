@@ -58,9 +58,6 @@ group :development, :test do
   gem 'rubocop-rspec'
   gem 'rubocop-airbnb'
   gem 'rubocop-rspec_rails'
-
-  gem 'capybara', '>= 3.26'
-  gem 'selenium-webdriver'
 end
 
 group :development do
@@ -76,3 +73,8 @@ end
 gem 'tzinfo-data', platforms: %i(mingw mswin x64_mingw jruby)
 
 gem 'aws-sdk-s3', '~> 1'
+
+group :test do
+  gem 'capybara'
+  gem 'selenium-webdriver'
+end

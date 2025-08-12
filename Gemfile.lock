@@ -549,7 +549,7 @@ DEPENDENCIES
   aws-sdk-s3 (~> 1)
   bootsnap
   byebug
-  capybara (>= 3.26)
+  capybara
   factory_bot_rails
   jbuilder (~> 2.11)
   listen (>= 3.0.5, < 4.0)

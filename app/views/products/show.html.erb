@@ -1,6 +1,13 @@
 <% provide(:title, @product.name) %>
+
+<h1>products/show.html.erb</h1>
+
+<%= render partial: 'shared/breadcrumb', locals: { taxon: @taxon } %>
+  <li class="Breadcrumb__item" aria-current="page">
+    <%= @product.name %>
+  </li>
+</ul>
 <div class="Container ProductsContainer">
-  <%= render 'shared/product_page_breadcrumb' %>
   <div class="ProductWrapper">
     <div class="ProductSlider">
       <div class="ProductSlider__carousel slide" data-ride="carousel">

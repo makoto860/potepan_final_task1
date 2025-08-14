@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
   def show
-    @taxonomies = Spree::Taxonomy.includes(root: :children).where(name: 'Categories')
     @product = Spree::Product.find(params[:id])
     @taxon = @product.taxons.first
+    @taxon_parent_name_display = @taxon.parent&.id == 3
   end
 end

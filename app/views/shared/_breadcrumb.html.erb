@@ -1,0 +1,15 @@
+--------------------------------------------------------------------------
+<h1>shared/_breadcrumb/html.erb</h1>
+<ul class="Breadcrumb">
+  <li class="Breadcrumb__item">
+    <a class="Breadcrumb__item Breadcrumb__item--link" href="/">ホーム</a>
+  </li>
+  <% if @taxon_parent_name_display %>
+    <li class="Breadcrumb__item">
+      <%= link_to taxon.parent.name, category_path(taxon.parent.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
+    </li>
+  <% end %>
+
+  <li class="Breadcrumb__item">
+    <%= link_to taxon.name, category_path(taxon.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
+  </li>

@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base
-  before_action :load_categories
+  before_action :load_all_taxons
   include ActiveStorage::SetCurrent
 
   protect_from_forgery with: :exception
@@ -10,15 +10,16 @@ class ApplicationController < ActionController::Base
     rescue_from ActionController::RoutingError, with: :_render_404
   end
 
-  def load_categories
-    @categories = Spree::Taxonomy.includes(root: :children).find_by(name: 'Categories')&.root&.children || []
-  end
-
   def routing_error
     raise ActionController::RoutingError, params[:path]
   end
 
   private
+
+  def load_all_taxons
+    taxonomy = Spree::Taxonomy.find_by(name: "Categories")
+    @taxons = taxonomy&.root&.children || []
+  end
 
   def _render_404(e: nil)
     logger.info "Rendering 404 with exception: #{e.message}" if e

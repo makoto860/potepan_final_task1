@@ -5,7 +5,6 @@
         <%= link_to root_path do %>
           <%= image_tag("common/service-logo.svg", class: "ServiceLogo") %>
         <% end %>
-
         <ul class="NavigationMenuList">
           <% @taxons.each do |taxon| %>
             <li class="NavigationMenuList__item">
@@ -14,7 +13,6 @@
           <% end %>
         </ul>
       </div>
-
       <div class="NavigationBar__icons">
         <ul class="NavigationIconList">
           <li class="NavigationIconList__item NavigationIconList__item--search">
@@ -38,7 +36,6 @@
               </div>
             </div>
           </li>
-
           <li class="NavigationIconList__item">
             <%= link_to cart_index_path, class: "NavigationIconWrapper" do %>
               <%= image_tag("icons/cart.svg", class: "NavigationIconWrapper__icon") %>

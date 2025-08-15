@@ -1,0 +1,11 @@
+<li class="CategoryItem">
+  <div class="CategoryItem__image-wrapper">
+
+    <%= image_tag category[:image], alt: "#{category[:name]}カテゴリー" %>
+
+    <div class="CategoryItem__masking">
+      <%= link_to 'VIEW', category[:url], class: "CategoryItem__button" %>
+    </div>
+  </div>
+  <h3 class="CategoryItem__name"><%= category[:name] %></h3>
+</li>

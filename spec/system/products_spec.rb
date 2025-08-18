@@ -1,4 +1,5 @@
 require 'rails_helper'
+
 RSpec.describe "商品ページ", type: :system do
   let(:image) { create(:image) }
   let(:product) { create(:product, taxon_ids: taxon.id) }

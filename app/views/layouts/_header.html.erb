@@ -7,8 +7,8 @@
         <% end %>
         <ul class="NavigationMenuList">
           <% @taxons.each do |taxon| %>
-            <li class="NavigationMenuList__item">
-              <%= link_to taxon.name, category_path(taxon.id) %>
+            <li>
+              <%= link_to taxon.name, category_path(taxon.id), class: "NavigationMenuList__item" %>
             </li>
           <% end %>
         </ul>

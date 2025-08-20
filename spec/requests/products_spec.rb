@@ -4,7 +4,7 @@ RSpec.describe "Products", type: :request do
   let(:product) { create(:product) }
   let(:image) { create(:image) }
   let(:taxon) { create(:taxon) }
-  let(:product) { create(:product, taxon_ids: taxon.id) }
+  let(:product) { create(:product, taxon_ids: [taxon.id]) }
 
   describe "GET /products/:id" do
     before do

@@ -44,12 +44,3 @@ services:
     tty: true
     stdin_open: true
     command: bundle exec rails server -b 0.0.0.0
-
-  web:
-    image: mysql:8.0
-    environment:
-      SELENIUM_DRIVER_URL: http://selenium_chrome:4444/wd/hub
-  selenium_chrome:
-    image: selenium/standalone-chrome-debug
-    logging:
-      driver: none

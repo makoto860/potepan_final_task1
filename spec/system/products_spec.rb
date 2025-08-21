@@ -16,7 +16,7 @@ RSpec.describe "商品ページ", type: :system do
   describe "パンくずリストのテスト" do
     context "ホーム/先頭がtaxon.parent.nameのとき" do
 
-      it "ここから　親カテゴリリンク（Clothing）" do
+      it "親カテゴリリンク（Clothing）" do
 
         within('.Breadcrumb') do
           puts page.html

@@ -1,50 +1,38 @@
-require 'rails_helper'
-
 RSpec.describe "カテゴリーページ", type: :system do
   let(:product) { create(:product, name: 'productはtaxonに属している', taxons: [taxon]) }
-  let(:parent_taxon) { create(:taxon, name: "Clothing") }
-  let(:taxon) { create(:taxon, name: "タクソン名", parent: parent_taxon) }
+  let(:parent_taxon) { create(:taxon, name: 'Clothing') }
+  let(:taxon) { create(:taxon, name: 'taxonの名前', parent: parent_taxon) }
 
   before do
     driven_by :rack_test
-    visit category_path(parent_taxon.id)
   end
 
-  it 'ヘッダーのホームを押すとホーム画面が表示されること' do
-    click_on 'ホーム'
-    expect(page).to have_current_path(root_path)
-  end
-
-  describe "パンくずリストのテスト" do
-    context "ホーム/先頭がtaxon.parent.nameのとき" do
-
-      before do
-        visit category_path(parent_taxon.id)
+  context "パンくず" do
+    it "taxonリンククリックで子カテゴリーに遷移する" do
+      visit category_path(taxon.id)
+      within('.Breadcrumb') do
+        expect(page).to have_link(taxon.name)
+        click_on taxon.name
       end
-
-      it "taxon.parent.nameリンクがあること" do
-        within('.Breadcrumb') do
-          expect(page).to have_link('Clothing')
-          click_on 'Clothing'
-        end
-      end
-
+      expect(current_path).to eq category_path(taxon.id)
     end
 
-    context "ホーム/先頭がtaxon.nameのとき" do
-
-      before do
-        visit category_path(taxon.id)
+    it 'ホーム画面に遷移されること' do
+      visit category_path(parent_taxon.id)
+      within('.Breadcrumb') do
+        expect(page).to have_link('ホーム')
+        click_on 'ホーム'
+        expect(current_path).to eq root_path
       end
+    end
 
-      it "taxon.nameリンクがあること" do
-        within('.Breadcrumb') do
-          expect(page).to have_link(taxon.name)
-          click_on taxon.name
-        end
-        expect(page).to have_current_path(category_path(taxon.id))
+    it 'taxon.parent.nameリンクがある親カテゴリー遷移' do
+      visit category_path(parent_taxon.id)
+      within('.Breadcrumb') do
+        expect(page).to have_link('Clothing')
+        click_on 'Clothing'
+        expect(current_path).to eq category_path(parent_taxon.id)
       end
-
     end
   end
 end

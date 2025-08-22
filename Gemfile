@@ -10,7 +10,7 @@ git_source(:github) do |repo_name|
 end
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.1.7'
+gem 'rails', '~> 6.1'
 # use bootsnap
 gem 'bootsnap', require: false
 # Use mysql as the database for Active Record
@@ -35,12 +35,10 @@ gem 'jbuilder', '~> 2.11'
 # gem 'capistrano-rails', group: :development
 
 gem 'paypalhttp', '~> 1.0'
-gem 'solidus', '~> 2.11.17'
-gem 'solidus_auth_devise', '~> 2.5.4'
+gem 'solidus', '~> 2.11.0'
+gem 'solidus_auth_devise'
 gem 'solidus_i18n'
 gem 'solidus_paypal_commerce_platform'
-
-gem 'concurrent-ruby', '1.3.4'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -52,7 +50,7 @@ group :development, :test do
   gem 'pry-rails'
   gem 'rails-controller-testing'
   gem 'rails-erd'
-  gem 'rspec-rails', '~> 5.0.0'
+  gem 'rspec-rails'
   gem 'spring-commands-rspec'
 
   gem 'rubocop', require: false

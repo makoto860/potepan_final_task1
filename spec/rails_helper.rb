@@ -1,21 +1,8 @@
 # frozen_string_literal: true
 
 # This file is copied to spec/ when you run 'rails generate rspec:install'
-require 'test_helper'
-
-require 'action_dispatch'
-
-require 'action_view'
-
-module ActionView
-  class Template
-    module Handlers
-      class ERB
-        ENCODING_FLAG = ''.freeze unless const_defined?(:ENCODING_FLAG)
-      end
-    end
-  end
-end
+ENV['RAILS_ENV'] ||= 'test'
+require File.expand_path('../../config/environment', __FILE__)
 
 require 'rspec/rails'
 

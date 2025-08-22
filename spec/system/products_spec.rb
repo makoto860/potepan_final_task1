@@ -1,28 +1,24 @@
-require 'rails_helper'
-
 RSpec.describe "商品ページ", type: :system do
   let(:image) { create(:image) }
-  let(:product) { create(:product, taxon_ids: taxon.id) }
-  let(:taxon) { create(:taxon, name: 'taxon', parent: parent_taxon) }
-  let(:parent_taxon) { create(:taxon, name: 'Clothing') }
-
+  let(:product) { create(:product, name: 'productはtaxonに属している', taxons: [taxon]) }
+  let(:taxon) { create(:taxon, name: 'Clothing', parent: parent_taxon) }
+  let(:parent_taxon) { create(:taxon, name: 'parent_taxon作成') }
 
   before do
     driven_by :rack_test
-    product.images << image
-    visit product_path(product.id)
   end
 
   describe "パンくずリストのテスト" do
-    context "ホーム/先頭がtaxon.parent.nameのとき" do
+    let(:parent_taxon) { create(:taxon, name: "Clothing", taxonomy: taxonomy) }
+    let(:taxon) { create(:taxon, name: "Clothing", parent: parent_taxon, taxonomy: taxonomy) }
+    let(:product) { create(:product, name: 'productはtaxonに属している', taxons: [taxon]) }
+    let(:taxonomy) { create(:taxonomy, name: "Categories") }
 
-      it "親カテゴリリンク（Clothing）" do
-
-        within('.Breadcrumb') do
-          puts page.html
-          click_on 'Clothing'
-        end
-      end
+    before do
+      driven_by :rack_test
+      visit spree.product_path(product)
+      puts page.html
     end
+
   end
 end

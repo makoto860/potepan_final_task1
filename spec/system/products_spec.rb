@@ -17,7 +17,6 @@ RSpec.describe "商品ページ", type: :system do
         click_on 'Clothing'
       end
       expect(current_path).to eq category_path(parent_taxon.id)
-      puts page.html
     end
 
     it "taxonリンクがあること" do

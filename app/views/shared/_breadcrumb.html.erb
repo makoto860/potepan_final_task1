@@ -2,11 +2,13 @@
   <li class="Breadcrumb__item">
     <a class="Breadcrumb__item Breadcrumb__item--link" href="/">ホーム</a>
   </li>
-  <% if @taxon_parent_name_display %>
+
+  <% if taxon.parent && !taxon.parent.root? %>
     <li class="Breadcrumb__item">
       <%= link_to taxon.parent.name, category_path(taxon.parent.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
     </li>
   <% end %>
+
   <li class="Breadcrumb__item">
     <%= link_to taxon.name, category_path(taxon.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
   </li>

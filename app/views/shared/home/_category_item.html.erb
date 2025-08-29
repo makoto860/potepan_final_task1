@@ -1,9 +1,21 @@
+<h1>shared/home/_category_item.html.erb</h1>
 <li class="CategoryItem">
   <div class="CategoryItem__image-wrapper">
-    <%= image_tag category[:image], alt: "#{category[:name]}カテゴリー" %>
-    <div class="CategoryItem__masking">
-      <%= link_to 'VIEW', category[:url], class: "CategoryItem__button" %>
-    </div>
+    <%= image_tag image_path("home/category/#{category[:image]}"), alt: "#{category[:name]}カテゴリー" %>
+      <div class="CategoryItem__masking">
+        <%= link_to 'VIEW', category[:url], class: "CategoryItem__button" %>
+      </div>
   </div>
   <h3 class="CategoryItem__name"><%= category[:name] %></h3>
 </li>
+
+@categories = [
+  { name: '服',    image: 'cloth.jpg',     url: '/categories/3' },
+  { name: '帽子',  image: 'cap.jpg',       url: '/categories/4' },
+  { name: 'バッグ', image: 'bag.jpg',       url: '/categories/5' },
+  { name: 'マグ',  image: 'tableware.jpg', url: '/categories/6' },
+]
+
+動的
+idにする
+urlを変数、他も

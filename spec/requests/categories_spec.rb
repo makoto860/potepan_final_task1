@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.describe "Categories", type: :request do
   describe "GET /categories/:id" do
-    let(:taxon) { create(:taxon, name: 'タクソン名', parent: parent_taxon) }
-    let(:parent_taxon) { create(:taxon, name: 'Clothing') }
+    let(:taxon) { create(:taxon, name: 'タクソン名、where', parent: parent_taxon) }
+    let(:parent_taxon) { create(:taxon, name: 'Clothing,ancetor') }
     let(:product) { create(:product, name: 'プロダクト名', taxon_ids: [taxon.id]) }
 
     it 'taxon名が取得できていること' do

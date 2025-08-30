@@ -8,6 +8,11 @@ class HomeController < ApplicationController
 
   private
     def taxon_image(taxon)
-      { 'Clothing' => 'home/category/cloth.jpg', 'Caps' => 'home/category/cap.jpg', 'Bags' => 'home/category/bag.jpg', 'Mugs' => 'home/category/tableware.jpg' }[taxon.name]
+      {
+        'Clothing' => 'cloth',
+        'Caps'     => 'cap',
+        'Bags'     => 'bag',
+        'Mugs'     => 'tableware'
+      }[taxon.name]
     end
 end

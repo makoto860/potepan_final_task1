@@ -1,10 +1,13 @@
 class HomeController < ApplicationController
   def index
-    @categories = [
-  { name: '服',    image: 'cloth.jpg',     url: '/categories/3' },
-  { name: '帽子',  image: 'cap.jpg',       url: '/categories/4' },
-  { name: 'バッグ', image: 'bag.jpg',       url: '/categories/5' },
-  { name: 'マグ',  image: 'tableware.jpg', url: '/categories/6' },
-]
+    taxons = Spree::Taxon.where(name: ["Clothing", "Caps", "Bags", "Mugs"])
+    @categories = taxons.map do |taxon|
+      { name: taxon.name, image: taxon_image(taxon), url: category_path(taxon.id) }
+    end
   end
+
+  private
+    def taxon_image(taxon)
+      { 'Clothing' => 'home/category/cloth.jpg', 'Caps' => 'home/category/cap.jpg', 'Bags' => 'home/category/bag.jpg', 'Mugs' => 'home/category/tableware.jpg' }[taxon.name]
+    end
 end

@@ -1,10 +1,17 @@
-<h1>views/shared/home/_category.html.erb</h1>
 <section class="Category">
   <div class="Container">
     <h2 class="Category__title">CATEGORY</h2>
     <ul class="CategoryList">
-      <% @categories.each do |category| %>
-        <%= render partial: 'shared/home/category_item', locals: { category: category } %>
+      <% categories.each do |category| %>
+        <li class="CategoryItem">
+          <div class="CategoryItem__image-wrapper">
+            <%= image_tag image_path("#{category[:image]}"), alt: "#{category[:name]}カテゴリー" %>
+              <div class="CategoryItem__masking">
+                <%= link_to 'VIEW', category[:url], class: "CategoryItem__button" %>
+              </div>
+          </div>
+          <h3 class="CategoryItem__name"><%= category[:name] %></h3>
+        </li>
       <% end %>
     </ul>
   </div>

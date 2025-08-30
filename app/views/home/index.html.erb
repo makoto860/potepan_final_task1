@@ -1,3 +1,2 @@
-<h1>views/home/index.html.erb</h1>
 <%= render 'shared/home/first_view' %>
-<%= render 'shared/home/category' %>
+<%= render partial: 'shared/home/category', locals: { categories: @categories } %>

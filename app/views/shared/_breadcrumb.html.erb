@@ -1,13 +1,11 @@
-<h1></h1>
 <ul class="Breadcrumb">
   <li class="Breadcrumb__item">
     <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
       ホーム
     </a>
   </li>
-
-  <li class="Breadcrumb__item">
-    <% categories.each do |taxon| %>
+  <% categories.each do |taxon| %>
+    <li class="Breadcrumb__item">
       <%= link_to taxon.name, category_path(taxon.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
-    <% end %>
-  </li>
+    </li>
+  <% end %>

@@ -7,12 +7,13 @@ class HomeController < ApplicationController
   end
 
   private
-    def taxon_image(taxon)
-      {
-        'Clothing' => 'cloth',
-        'Caps'     => 'cap',
-        'Bags'     => 'bag',
-        'Mugs'     => 'tableware'
-      }[taxon.name]
-    end
+
+  def taxon_image(taxon)
+    {
+      'Clothing' => 'cloth',
+      'Caps' => 'cap',
+      'Bags' => 'bag',
+      'Mugs' => 'tableware',
+    }[taxon.name]
+  end
 end

@@ -1,0 +1,20 @@
+
+
+
+1. .gitattributes を追加（改行コードを統一）
+プロジェクトのルートに .gitattributes ファイルがなければ、追加してください。
+# .gitattributes を作成
+echo "* text=auto eol=lf" > .gitattributes
+git add .gitattributes
+
+git add --renormalize .
+git commit -m "Normalize line endings"
+git push
+これで、改行コードの違いによる不要な差分は消えるはずです。
+
+.vscode/settings.json
+{
+  "files.eol": "\n",
+  "editor.formatOnSave": true,
+  "files.trimTrailingWhitespace": true
+}

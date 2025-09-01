@@ -1,0 +1,22 @@
+メモ用
+調べたこと
+https://mng-camp.potepan.com/questions/176f4103-c317-497b-a9db-fecd7fd34673
+
+https://mng-camp.potepan.com/questions/6b06fe48-c166-4d20-b07c-6ca379d81daa
+
+
+
+github pr 行末 改行
+Settings > "Insert Final Newline" で検索 > Insert Final Newline
+
+
+
+試したこと
+masterに合わせて元の状態に戻して差分をなくす
+コピペして差分を減らそうとした
+
+結果
+README.mdの差分が減らない
+
+原因
+全角スペースが入っている可能性

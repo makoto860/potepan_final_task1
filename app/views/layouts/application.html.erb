@@ -6,7 +6,7 @@
   </head>
 
   <body>
-    <%= render partial: 'layouts/header', locals: { taxons: @taxons } %>
+    <%= render 'layouts/header', taxons: @taxons %>
 
     <%= yield %>
 

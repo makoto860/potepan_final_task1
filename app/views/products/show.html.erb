@@ -1,5 +1,5 @@
 <% provide(:title, @product.name) %>
-<%= render partial: 'shared/breadcrumb', locals: { taxon: @taxon, categories: @categories } %>
+<%= render 'shared/breadcrumb', taxon: @taxon, categories: @categories %>
   <li class="Breadcrumb__item" aria-current="page">
     <%= @product.name %>
   </li>

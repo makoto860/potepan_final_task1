@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe "カテゴリーページ", type: :system do
   let(:image) { create(:image) }
   let(:product) { create(:product, name: 'プロダクト', taxons: [taxon]) }
-  let(:taxon) { create(:taxon, name: 'タクソン', parent: ancestors_taxon) }
-  let(:ancestors_taxon) { create(:taxon) }
+  let(:taxon) { create(:taxon, name: 'タクソン', parent: parent_taxon) }
+  let(:parent_taxon) { create(:taxon) }
 
   before do
     product.images << image

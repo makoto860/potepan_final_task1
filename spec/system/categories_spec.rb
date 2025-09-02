@@ -10,11 +10,25 @@ RSpec.describe "カテゴリーページ", type: :system do
     product.images << image
   end
 
+  it '商品名があること' do
+    visit category_path(taxon.id)
+    within('.CategoryProduct__name') do
+      expect(page).to have_content product.name
+    end
+  end
+
   context "パンくずリスト" do
+    it '商品名がないこと' do
+      visit category_path(taxon.id)
+      within('.Breadcrumb') do
+        expect(page).not_to have_content product.name
+      end
+    end
+
     it "taxon名のリンクがある" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
-        expect(page).to have_link('タクソン')
+        expect(page).to have_link taxon.name
       end
     end
   end

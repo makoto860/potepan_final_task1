@@ -4,6 +4,12 @@ RSpec.describe "Categories", type: :request do
   describe "GET /categories/:id" do
     let(:taxon) { create(:taxon, name: '子カテゴリー') }
     let(:parent_taxon) { create(:taxon, name: 'Clothing') }
+    let(:product) { create(:product, name: 'プロダクト名', taxon_ids: [taxon.id]) }
+
+    it 'プロダクトが含まれないこと' do
+      get category_path(parent_taxon.id)
+      expect(response.body).not_to include product.name
+    end
 
     it '子カテゴリーが含まれないこと' do
       get category_path(parent_taxon.id)

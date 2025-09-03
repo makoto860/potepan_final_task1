@@ -12,24 +12,24 @@ RSpec.describe "Categories", type: :request do
       expect(response.body).not_to include 'プロダクト名'
     end
 
-    it 'カテゴリーBが含まれないこと' do
-      get category_path(other_taxon.id)
-      expect(response.body).not_to include 'カテゴリーB'
-    end
-
     it 'カテゴリーAが含んでいること' do
       get category_path(taxon.id)
       expect(response.body).to include 'カテゴリーA'
     end
 
-    it 'カテゴリーBを含んでいること' do
-      get category_path(taxon.id)
-      expect(response.body).to include 'カテゴリーB'
-    end
-
     it 'カテゴリーAを含んでいること' do
       get category_path(other_taxon.id)
       expect(response.body).to include 'カテゴリーA'
+    end
+
+    it 'カテゴリーBが含まれないこと' do
+      get category_path(other_taxon.id)
+      expect(response.body).not_to include 'カテゴリーB'
+    end
+
+    it 'カテゴリーBを含んでいること' do
+      get category_path(taxon.id)
+      expect(response.body).to include 'カテゴリーB'
     end
   end
 end

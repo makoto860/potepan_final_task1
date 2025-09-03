@@ -28,7 +28,7 @@ RSpec.describe "商品ページ", type: :system do
       end
     end
 
-    it "カテゴリーA'があること" do
+    it "カテゴリーAがあること" do
       within('.Breadcrumb') do
         expect(page).to have_link 'カテゴリーA'
       end

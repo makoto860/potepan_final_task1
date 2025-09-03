@@ -2,28 +2,30 @@ require 'rails_helper'
 
 RSpec.describe "Categories", type: :request do
   describe "GET /categories/:id" do
-    let(:taxon) { create(:taxon, name: '子カテゴリー') }
-    let(:parent_taxon) { create(:taxon, name: 'Clothing') }
-    let(:product) { create(:product, name: 'プロダクト名', taxon_ids: [taxon.id]) }
+    let(:root_taxon){ create(:taxon, name: 'ルート', parent: nil) }
+    let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
+    let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
+    let(:product) { create(:product, name: 'プロダクト名',taxons: [taxon]) }
 
-    it 'プロダクトが含まれないこと' do
-      get category_path(parent_taxon.id)
-      expect(response.body).not_to include product.name
+    it 'プロダクト名が含まれないこと' do
+      get category_path(other_taxon.id)
+      expect(response.body).not_to include 'プロダクト名'
     end
 
-    it '子カテゴリーが含まれないこと' do
-      get category_path(parent_taxon.id)
-      expect(response.body).not_to include("子カテゴリー")
+    it 'カテゴリーBが含まれないこと' do
+      get category_path(other_taxon.id)
+      expect(response.body).not_to include 'カテゴリーB'
     end
 
-    it '子カテゴリー名前が取得できていること' do
+    it 'カテゴリーAとカテゴリーBが取得できていること' do
       get category_path(taxon.id)
-      expect(response.body).to include("子カテゴリー")
+      expect(response.body).to include 'カテゴリーA'
+      expect(response.body).to include 'カテゴリーB'
     end
 
-    it 'Clothingが取得できていること' do
-      get category_path(parent_taxon.id)
-      expect(response.body).to include("Clothing")
+    it 'カテゴリーAが取得できていること' do
+      get category_path(other_taxon.id)
+      expect(response.body).to include 'カテゴリーA'
     end
   end
 end

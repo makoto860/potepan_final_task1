@@ -1,10 +1,11 @@
 require 'rails_helper'
 
 RSpec.describe "Products", type: :request do
-  let(:product) { create(:product) }
   let(:image) { create(:image) }
-  let(:taxon) { create(:taxon) }
-  let(:product) { create(:product, taxon_ids: [taxon.id]) }
+  let(:root_taxon){ create(:taxon, name: 'ルート', parent: nil) }
+  let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
+  let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
+  let(:product) { create(:product, name: 'プロダクト名',taxons: [taxon]) }
 
   describe "GET /products/:id" do
     before do
@@ -17,11 +18,16 @@ RSpec.describe "Products", type: :request do
     end
 
     it '正常に商品の名前が取得できていること' do
-      expect(response.body).to include product.name
+      expect(response.body).to include 'プロダクト名'
     end
 
     it '正常に価格が取得できていること' do
       expect(response.body).to include product.display_price.to_s
+    end
+
+    it 'カテゴリーAとカテゴリーBが取得できていること' do
+      expect(response.body).to include 'カテゴリーA'
+      expect(response.body).to include 'カテゴリーB'
     end
   end
 end

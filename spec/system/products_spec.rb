@@ -10,7 +10,6 @@ RSpec.describe "商品ページ", type: :system do
   before do
     product.images << image
     visit product_path(product.id)
-    puts page.body
   end
 
   context "Container ProductsContainer内ののテスト" do

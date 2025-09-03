@@ -2,38 +2,42 @@ require 'rails_helper'
 
 RSpec.describe "商品ページ", type: :system do
   let(:image) { create(:image) }
-  let(:taxon) { create(:taxon, name: 'タクソン', parent: parent_taxon) }
-  let(:parent_taxon) { create(:taxon, name: 'Clothig') }
-  let(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
+  let(:root_taxon){ create(:taxon, name: 'ルート', parent: nil) }
+  let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
+  let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
+  let(:product) { create(:product, name: 'プロダクト名',taxons: [taxon]) }
 
   before do
     product.images << image
     visit product_path(product.id)
+    puts page.body
   end
 
-  it "product名があること" do
-    within('.ProductDetail__name') do
-      expect(page).to have_content product.name
+  context "Container ProductsContainer内ののテスト" do
+    it "プロダクト名があること" do
+      within('.ProductDetail__name') do
+        expect(page).to have_content 'プロダクト名'
+      end
     end
   end
 
-  context "パンくずリストのテスト" do
-    it "taxon.nameリンククリックでtaxon.name一覧へ遷移すること" do
+  context "複数階層ある状態のパンくず" do
+    it "カテゴリーBクリックでカテゴリーB一覧へ遷移すること" do
       within('.Breadcrumb') do
-        click_on taxon.name
+        click_on 'カテゴリーB'
         expect(current_path).to eq category_path(taxon.id)
       end
     end
 
-    it "taxon名があること" do
+    it "カテゴリーA'があること" do
       within('.Breadcrumb') do
-        expect(page).to have_link('タクソン')
+        expect(page).to have_link 'カテゴリーA'
       end
     end
 
-    it "product名があること" do
+    it "プロダクト名があること" do
       within('.Breadcrumb') do
-        expect(page).to have_content product.name
+        expect(page).to have_content 'プロダクト名'
       end
     end
   end

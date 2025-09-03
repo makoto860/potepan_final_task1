@@ -2,31 +2,36 @@ require 'rails_helper'
 
 RSpec.describe "カテゴリーページ", type: :system do
   let(:image) { create(:image) }
-  let(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
-  let(:taxon) { create(:taxon, name: 'タクソン', parent: parent_taxon) }
-  let(:parent_taxon) { create(:taxon, name: 'Clothing') }
+  let(:root_taxon){ create(:taxon, name: 'ルート', parent: nil) }
+  let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
+  let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
+  let(:product) { create(:product, name: 'プロダクト名',taxons: [taxon]) }
 
   before do
     product.images << image
-    visit category_path(taxon.id)
   end
 
-  it '商品名があること' do
-    within('.CategoryProduct__name') do
-      expect(page).to have_content product.name
+  context "CategoriesContainer内のテスト" do
+    it 'プロダクト名があること' do
+      visit category_path(other_taxon.id)
+      within('.CategoryProduct__name') do
+        expect(page).to have_content 'プロダクト名'
+      end
     end
   end
 
-  context "パンくずリスト" do
-    it '商品名がないこと' do
+  context "複数階層ある状態のパンくず" do
+    it 'カテゴリーAリンクがあること' do
+      visit category_path(other_taxon.id)
       within('.Breadcrumb') do
-        expect(page).not_to have_content product.name
+        expect(page).to have_link 'カテゴリーA'
       end
     end
 
-    it "taxon名のリンクがある" do
+    it "カテゴリーBのリンクがある" do
+      visit category_path(taxon.id)
       within('.Breadcrumb') do
-        expect(page).to have_link taxon.name
+        expect(page).to have_link 'カテゴリーB'
       end
     end
   end

@@ -2,17 +2,17 @@ require 'rails_helper'
 
 RSpec.describe "商品ページ", type: :system do
   let(:image) { create(:image) }
-  let(:root_taxon){ create(:taxon, name: 'ルート', parent: nil) }
+  let(:root_taxon) { create(:taxon, name: 'ルート', parent: nil) }
   let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
   let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
-  let(:product) { create(:product, name: 'プロダクト名',taxons: [taxon]) }
+  let(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
 
   before do
     product.images << image
     visit product_path(product.id)
   end
 
-  context "Container ProductsContainer内ののテスト" do
+  describe "Container ProductsContainer内ののテスト" do
     it "プロダクト名があること" do
       within('.ProductDetail__name') do
         expect(page).to have_content 'プロダクト名'
@@ -20,7 +20,7 @@ RSpec.describe "商品ページ", type: :system do
     end
   end
 
-  context "複数階層ある状態のパンくず" do
+  describe "複数階層ある状態のパンくず" do
     it "カテゴリーBクリックでカテゴリーB一覧へ遷移すること" do
       within('.Breadcrumb') do
         click_on 'カテゴリーB'

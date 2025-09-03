@@ -2,16 +2,16 @@ require 'rails_helper'
 
 RSpec.describe "カテゴリーページ", type: :system do
   let(:image) { create(:image) }
-  let(:root_taxon){ create(:taxon, name: 'ルート', parent: nil) }
+  let(:root_taxon) { create(:taxon, name: 'ルート', parent: nil) }
   let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
   let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
-  let(:product) { create(:product, name: 'プロダクト名',taxons: [taxon]) }
+  let(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
 
   before do
     product.images << image
   end
 
-  context "CategoriesContainer内のテスト" do
+  describe "CategoriesContainer内のテスト" do
     it 'プロダクト名があること' do
       visit category_path(other_taxon.id)
       within('.CategoryProduct__name') do
@@ -20,7 +20,7 @@ RSpec.describe "カテゴリーページ", type: :system do
     end
   end
 
-  context "複数階層ある状態のパンくず" do
+  describe "複数階層ある状態のパンくず" do
     it 'カテゴリーAリンクがあること' do
       visit category_path(other_taxon.id)
       within('.Breadcrumb') do
@@ -28,7 +28,14 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
-    it "カテゴリーBのリンクがある" do
+    it 'カテゴリーBリンクがないこと' do
+      visit category_path(other_taxon.id)
+      within('.Breadcrumb') do
+        expect(page).not_to have_link 'カテゴリーB'
+      end
+    end
+
+    it "カテゴリーBのリンクがあること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
         expect(page).to have_link 'カテゴリーB'

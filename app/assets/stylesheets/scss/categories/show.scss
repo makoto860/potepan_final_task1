@@ -31,7 +31,7 @@ ul {
   white-space: nowrap;
 }
 
-a {
+a:hover {
   background-color: transparent;
   color: #337ab7;
   text-decoration: none;
@@ -47,15 +47,14 @@ ul li {
 }
 
 .CategoriesTitle {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 24px 0 96px;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 24px 0 96px;
 }
 
 h1 {
   font-family: 'Oxygen', sans-serif;
   color: #252525;
-  line-height: 1.1;
 }
 
 section {

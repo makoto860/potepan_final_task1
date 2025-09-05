@@ -18,9 +18,7 @@ class ApplicationController < ActionController::Base
 
   def load_all_taxons
     taxonomy = Spree::Taxonomy.find_by(name: "Categories")
-    if taxonomy
-      @taxons = Spree::Taxon.where(taxonomy_id: taxonomy.id, parent_id: nil)
-    end
+    @taxons = taxonomy ? Spree::Taxon.where(taxonomy_id: taxonomy.id, parent_id: nil) : []
   end
 
   def _render_404(e: nil)

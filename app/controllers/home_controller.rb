@@ -4,7 +4,6 @@ class HomeController < ApplicationController
     taxons = Spree::Taxon.where(name: TAXON_IMAGE_MAP.keys)
     @categories = taxons.map do |taxon|
       { name: taxon.name, image: taxon_image(taxon), url: category_path(taxon.id) }
-      # または /t/#{taxon.permalink}
     end
   end
 

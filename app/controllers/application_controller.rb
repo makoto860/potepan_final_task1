@@ -4,8 +4,6 @@ class ApplicationController < ActionController::Base
 
   protect_from_forgery with: :exception
 
-  ROOT_DEPTH = 0
-
   unless Rails.env.development?
     rescue_from Exception,                      with: :_render_500
     rescue_from ActiveRecord::RecordNotFound,   with: :_render_404
@@ -20,7 +18,9 @@ class ApplicationController < ActionController::Base
 
   def load_all_taxons
     taxonomy = Spree::Taxonomy.find_by(name: "Categories")
-    @taxons = taxonomy&.root&.children || []
+    if taxonomy
+      @taxons = Spree::Taxon.where(taxonomy_id: taxonomy.id, parent_id: nil)
+    end
   end
 
   def _render_404(e: nil)

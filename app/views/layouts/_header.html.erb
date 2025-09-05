@@ -6,9 +6,9 @@
           <%= image_tag("common/service-logo.svg", class: "ServiceLogo") %>
         <% end %>
         <ul class="NavigationMenuList">
-          <% taxons.each do |taxon| %>
+          <% taxons.flat_map(&:children).each do |child| %>
             <li>
-              <%= link_to taxon.name, category_path(taxon.id), class: "NavigationMenuList__item" %>
+              <%= link_to child.name, category_path(child.id), class: "NavigationMenuList__item" %>
             </li>
           <% end %>
         </ul>

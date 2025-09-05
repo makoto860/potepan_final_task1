@@ -5,7 +5,7 @@ RSpec.describe "商品ページ", type: :system do
   let(:root_taxon) { create(:taxon, name: 'ルート', parent: nil) }
   let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
   let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
-  let(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
+  let!(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
 
   before do
     product.images << image

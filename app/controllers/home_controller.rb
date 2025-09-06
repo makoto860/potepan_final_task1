@@ -1,5 +1,6 @@
 class HomeController < ApplicationController
   TAXON_IMAGE_MAP = { 'Clothing' => 'cloth', 'Caps' => 'cap', 'Bags' => 'bag', 'Mugs' => 'tableware' }.freeze
+
   def index
     taxons = Spree::Taxon.where(name: TAXON_IMAGE_MAP.keys)
     @categories = taxons.map do |taxon|

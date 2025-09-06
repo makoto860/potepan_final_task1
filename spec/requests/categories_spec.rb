@@ -40,5 +40,9 @@ RSpec.describe "Categories", type: :request do
     it 'カテゴリーBが含まれないこと' do
       expect(response.body).not_to include 'カテゴリーB'
     end
+
+    it 'プロダクト名が含まれること' do
+      expect(response.body).to include 'プロダクト名'
+    end
   end
 end

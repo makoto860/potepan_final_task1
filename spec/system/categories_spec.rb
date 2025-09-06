@@ -18,7 +18,7 @@ RSpec.describe "カテゴリーページ", type: :system do
 
     it 'プロダクト名が含まれないこと' do
       within('.Breadcrumb') do
-        expect(page).not_to have_link 'プロダクト名'
+        expect(page).not_to have_content 'プロダクト名'
       end
     end
 
@@ -34,6 +34,13 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
+    it "カテゴリーAのリンクがあること" do
+      visit category_path(taxon.id)
+      within('.Breadcrumb') do
+        expect(page).to have_link 'カテゴリーA'
+      end
+    end
+
     it "カテゴリーBのリンクがあること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
@@ -42,7 +49,7 @@ RSpec.describe "カテゴリーページ", type: :system do
     end
   end
 
-  describe "CategoryProducts以下のテスト" do
+  describe "CategoriesTitleクラス以下のテスト" do
     before do
       visit category_path(other_taxon.id)
     end
@@ -53,22 +60,29 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
-    it 'プロダクト名があること' do
-      within('.CategoryProduct__name') do
-        expect(page).to have_content 'プロダクト名'
+    it 'カテゴリーAがあること' do
+      within('.CategoriesTitle') do
+        expect(page).to have_content 'カテゴリーA'
       end
     end
 
     it 'カテゴリーBがないこと' do
-      within('.CategoryProduct__name') do
-        expect(page).not_to have_link 'カテゴリーB'
+      within('.CategoriesTitle') do
+        expect(page).not_to have_content 'カテゴリーB'
       end
     end
 
-    it 'プロダクト名があること' do
+    it 'カテゴリーAがないこと' do
       visit category_path(taxon.id)
-      within('.CategoryProduct__name') do
-        expect(page).to have_content 'プロダクト名'
+      within('.CategoriesTitle') do
+        expect(page).not_to have_content 'カテゴリーA'
+      end
+    end
+
+    it 'カテゴリーBがあること' do
+      visit category_path(taxon.id)
+      within('.CategoriesTitle') do
+        expect(page).to have_content 'カテゴリーB'
       end
     end
 

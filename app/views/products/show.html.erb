@@ -1,9 +1,5 @@
 <% provide(:title, @product.name) %>
-<%= render 'shared/breadcrumb', taxon: @taxon, categories: @categories %>
-  <li class="Breadcrumb__item" aria-current="page">
-    <%= @product.name %>
-  </li>
-</ul>
+<%= render 'shared/breadcrumb', breadcrumb_locals(taxon: @product.taxons.first, product_name: @product.name) %>
 <div class="Container ProductsContainer">
   <div class="ProductWrapper">
     <div class="ProductSlider">

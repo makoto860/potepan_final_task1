@@ -1,6 +1,6 @@
 <% provide(:title, @product.name) %>
-<%= render 'shared/breadcrumb', breadcrumb_locals(taxon: @product.taxons.first, product_name: @product.name) %>
 <div class="Container ProductsContainer">
+  <%= render 'shared/breadcrumb', breadcrumb_locals(taxon: @product.taxons.first, product_name: @product.name) %>
   <div class="ProductWrapper">
     <div class="ProductSlider">
       <div class="ProductSlider__carousel slide" data-ride="carousel">

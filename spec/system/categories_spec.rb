@@ -16,32 +16,32 @@ RSpec.describe "カテゴリーページ", type: :system do
       visit category_path(other_taxon.id)
     end
 
-    it 'プロダクト名が含まれないこと' do
+    it 'プロダクト名が表示されないこと' do
       within('.Breadcrumb') do
         expect(page).not_to have_content 'プロダクト名'
       end
     end
 
-    it 'カテゴリーAリンクがあること' do
+    it 'カテゴリーAリンクが表示されること' do
       within('.Breadcrumb') do
         expect(page).to have_link 'カテゴリーA'
       end
     end
 
-    it 'カテゴリーBリンクがないこと' do
+    it 'カテゴリーBリンクが表示されないこと' do
       within('.Breadcrumb') do
         expect(page).not_to have_link 'カテゴリーB'
       end
     end
 
-    it "カテゴリーAのリンクがあること" do
+    it "カテゴリーAリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
         expect(page).to have_link 'カテゴリーA'
       end
     end
 
-    it "カテゴリーBのリンクがあること" do
+    it "カテゴリーBリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
         expect(page).to have_link 'カテゴリーB'
@@ -54,39 +54,39 @@ RSpec.describe "カテゴリーページ", type: :system do
       visit category_path(other_taxon.id)
     end
 
-    it 'プロダクト名があること' do
+    it 'プロダクト名が表示されること' do
       within('.CategoryProduct__name') do
         expect(page).to have_content 'プロダクト名'
       end
     end
 
-    it 'カテゴリーAがあること' do
+    it 'カテゴリーAが表示されること' do
       within('.CategoriesTitle') do
         expect(page).to have_content 'カテゴリーA'
       end
     end
 
-    it 'カテゴリーBがないこと' do
+    it 'カテゴリーBが表示されないこと' do
       within('.CategoriesTitle') do
         expect(page).not_to have_content 'カテゴリーB'
       end
     end
 
-    it 'カテゴリーAがないこと' do
+    it 'カテゴリーAが表示されないこと' do
       visit category_path(taxon.id)
       within('.CategoriesTitle') do
         expect(page).not_to have_content 'カテゴリーA'
       end
     end
 
-    it 'カテゴリーBがあること' do
+    it 'カテゴリーBが表示されること' do
       visit category_path(taxon.id)
       within('.CategoriesTitle') do
         expect(page).to have_content 'カテゴリーB'
       end
     end
 
-    it 'プロダクト名があること' do
+    it 'プロダクト名が表示されること' do
       visit category_path(taxon.id)
       within('.CategoryProduct__name') do
         expect(page).to have_content 'プロダクト名'

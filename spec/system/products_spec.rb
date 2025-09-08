@@ -13,7 +13,7 @@ RSpec.describe "商品ページ", type: :system do
   end
 
   describe "Container ProductsContainer内ののテスト" do
-    it "プロダクト名があること" do
+    it "プロダクト名が表示されること" do
       within('.ProductDetail__name') do
         expect(page).to have_content 'プロダクト名'
       end
@@ -28,19 +28,19 @@ RSpec.describe "商品ページ", type: :system do
       end
     end
 
-    it "カテゴリーAがあること" do
+    it "カテゴリーAリンクが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link 'カテゴリーA'
       end
     end
 
-    it "カテゴリーBがあること" do
+    it "カテゴリーBリンクが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link 'カテゴリーB'
       end
     end
 
-    it "プロダクト名があること" do
+    it "プロダクト名が表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_content 'プロダクト名'
       end

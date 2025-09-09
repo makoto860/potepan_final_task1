@@ -10,6 +10,6 @@ module ApplicationHelper
   end
 
   def breadcrumb_locals(taxon:, product_name: nil)
-    { categories: taxon.self_and_ancestors.where.not(parent_id: nil), product_name: product_name }
+    { category: taxon.self_and_ancestors.where.not(parent_id: nil), product_name: product_name }
   end
 end

@@ -1,5 +1,16 @@
 <h1>shared/_breadcrumb.html.erb</h1>
-<% category.each do |taxon| %>
-  <%= link_to taxon.name, category_path(taxon.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
-<% end %>
-<%= product.name %>
+<ul class="Breadcrumb">
+  <li class="Breadcrumb__item">
+    <a class="Breadcrumb__item Breadcrumb__item--link" href="/">
+      ホーム
+    </a>
+  </li>
+  <% category.each do |taxon| %>
+    <li class="Breadcrumb__item">
+      <%= link_to taxon.name, category_path(taxon.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
+    </li>
+  <% end %>
+  <li class="Breadcrumb__item" aria-current="page">
+    <%= product.name %>
+  </li>
+</ul>

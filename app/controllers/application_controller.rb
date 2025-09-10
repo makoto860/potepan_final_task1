@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base
-  #before_action :load_all_taxons
+  before_action :load_all_taxons
   include ActiveStorage::SetCurrent
 
   protect_from_forgery with: :exception
@@ -17,8 +17,8 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
-    #taxonomy = Spree::Taxonomy.find_by(name: "Categories")
-    #@taxons = taxonomy&.root&.children || []
+    taxonomy = Spree::Taxonomy.find_by(name: "Categories")
+    @taxons = taxonomy&.root&.children || []
   end
 
   def _render_404(e: nil)

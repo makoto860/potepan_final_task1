@@ -5,13 +5,14 @@
         <%= link_to root_path do %>
           <%= image_tag("common/service-logo.svg", class: "ServiceLogo") %>
         <% end %>
+
+
+
         <ul class="NavigationMenuList">
-          <% taxons.flat_map(&:children).each do |child| %>
-            <li>
-              <%= link_to child.name, category_path(child.id), class: "NavigationMenuList__item" %>
-            </li>
-          <% end %>
         </ul>
+
+
+
       </div>
       <div class="NavigationBar__icons">
         <ul class="NavigationIconList">

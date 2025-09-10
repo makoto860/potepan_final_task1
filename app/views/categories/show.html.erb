@@ -1,6 +1,7 @@
+<h1>categories/show.html.erb</h1>
 <% provide(:title, @taxon.name) %>
 <div class="CategoriesContainer">
-  <%= render 'shared/breadcrumb', breadcrumb_locals(taxon: @taxon) %>
+  <%= render 'shared/breadcrumb', taxon: @taxon, category: @categories, product: @products %>
   <h1 class="CategoriesTitle"><%= @taxon.name %></h1>
   <section class="CategoryProducts">
     <ul class="CategoryProducts__list">

@@ -9,6 +9,11 @@
 
 
         <ul class="NavigationMenuList">
+          <% taxons.each do |taxon| %>
+            <li>
+              <%= link_to taxon.name, category_path(taxon.id) %>
+            </li>
+          <% end %>
         </ul>
 
 

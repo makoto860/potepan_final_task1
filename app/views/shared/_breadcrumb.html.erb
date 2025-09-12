@@ -2,7 +2,6 @@
   <li class="Breadcrumb__item">
     <%= link_to 'ホーム', root_path, class: 'Breadcrumb__item Breadcrumb__item--link' %>
   </li>
-
   <% category.each do |taxon| %>
     <li class="Breadcrumb__item">
       <%= link_to taxon.name, category_path(taxon.id), class: "Breadcrumb__item Breadcrumb__item--link" %>

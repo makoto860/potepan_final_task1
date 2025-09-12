@@ -1,7 +1,6 @@
 <% provide(:title, @taxon.name) %>
 <div class="CategoriesContainer">
-<%= render 'shared/breadcrumb', taxon: @taxon, category: @categories %>
-
+  <%= render 'shared/breadcrumb', category: @categories %>
   <h1 class="CategoriesTitle"><%= @taxon.name %></h1>
   <section class="CategoryProducts">
     <ul class="CategoryProducts__list">

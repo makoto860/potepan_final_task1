@@ -1,10 +1,11 @@
 <% provide(:title, @product.name) %>
 <div class="Container ProductsContainer">
-  <%= render 'shared/breadcrumb', taxon: @taxon, category: @categories do %>
-    <li class="Breadcrumb__item" aria-current="page">
-      <%= @product.name %>
-    </li>
-  <% end %>  
+  <%= render 'shared/breadcrumb', category: @categories do %>
+  <li class="Breadcrumb__item" aria-current="page">
+    <%= @product.name %>
+  </li>
+  <% end %>
+
   <div class="ProductWrapper">
     <div class="ProductSlider">
       <div class="ProductSlider__carousel slide" data-ride="carousel">

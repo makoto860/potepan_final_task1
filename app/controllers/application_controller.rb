@@ -17,8 +17,8 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
-    taxonomy = Spree::Taxonomy.find_by(name: "Categories")
-    @taxons = taxonomy&.root&.children || []
+    taxon = Spree::Taxon.joins(:taxonomy).find_by(name: "Categories", spree_taxonomies: { name: "Categories" })
+    @taxons = taxon&.children || []
   end
 
   def _render_404(e: nil)

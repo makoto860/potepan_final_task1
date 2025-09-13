@@ -2,17 +2,18 @@
   <div class="Container">
     <h2 class="Category__title">CATEGORY</h2>
     <ul class="CategoryList">
-      <% categories.each do |category| %>
+      <p>shared/home/_category.html.erb</p>
+      <% @taxons.each do |taxon| %>
         <li class="CategoryItem">
           <div class="CategoryItem__image-wrapper">
-            <%= image_tag "home/category/#{category.image}.jpg", alt: "#{category.name}カテゴリー" %>
-              <div class="CategoryItem__masking">
-                <%= link_to 'VIEW', category_path(category.id), class: "CategoryItem__button" %>
-              </div>
+            <%= image_tag_taxon(taxon) %>
+            <div class="CategoryItem__masking">
+              <%= link_to 'VIEW', category_path(taxon.id), class: "CategoryItem__button" %>
+            </div>
           </div>
-          <h3 class="CategoryItem__name"><%= category.name %></h3>
+          <h3 class="CategoryItem__name"><%= taxon.name %></h3>
         </li>
       <% end %>
-      </ul>
+    </ul>
   </div>
 </section>

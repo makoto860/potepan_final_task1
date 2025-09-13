@@ -8,4 +8,20 @@ module ApplicationHelper
       "#{page_title} - #{BASE_TITLE}"
     end
   end
+
+  TAXON_IMAGE_MAP = {
+    'Clothing' => 'cloth',
+    'Caps'     => 'cap',
+    'Bags'     => 'bag',
+    'Mugs'     => 'tableware'
+  }.freeze
+
+  def image_name_for_taxon(taxon)
+    TAXON_IMAGE_MAP[taxon.name]
+  end
+
+  def image_tag_taxon(taxon)
+    image_name = image_name_for_taxon(taxon)
+    image_tag("home/category/#{image_name}.jpg", { alt: taxon.name })
+  end
 end

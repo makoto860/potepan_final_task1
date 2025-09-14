@@ -6,7 +6,7 @@
       <% @taxons.each do |taxon| %>
         <li class="CategoryItem">
           <div class="CategoryItem__image-wrapper">
-            <%= image_tag_taxon(taxon) %>
+            <p>image_tag_taxon(taxon)</p>
             <div class="CategoryItem__masking">
               <%= link_to 'VIEW', category_path(taxon.id), class: "CategoryItem__button" %>
             </div>

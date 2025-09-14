@@ -17,19 +17,18 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
-    taxon = Spree::Taxon.joins(:taxonomy).find_by(name: "Categories", spree_taxonomies: { name: "Categories" })
-    @taxons = taxon&.children || []
+    @taxons = Spree::Taxon.find_by(name: "Categories", parent_id: nil)&.children || []
   end
 
   def _render_404(e: nil)
     logger.info "Rendering 404 with exception: #{e.message}" if e
-
+    
     render "errors/404.html", status: :not_found, layout: "error"
   end
-
+  
   def _render_500(e: nil)
     logger.error "Rendering 500 with exception: #{e.message}" if e
-
+    
     render "errors/500.html", status: :internal_server_error, layout: "error"
   end
 end

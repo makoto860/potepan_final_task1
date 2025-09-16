@@ -2,15 +2,15 @@ require 'rails_helper'
 
 RSpec.describe "Categories", type: :request do
   let(:image) { create(:image) }
-  let(:root_taxon) { create(:taxon, name: 'ルート', parent: nil) }
-  let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
-  let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
-  let!(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
+  let(:taxonomy_root) { create(:taxon, name: 'ルート', parent: nil) }
+  let(:parent_taxon) { create(:taxon, name: '親カテゴリー', parent: taxonomy_root) }
+  let(:child_taxon) { create(:taxon, name: '子カテゴリー', parent: parent_taxon) }
+  let!(:product) { create(:product, name: 'プロダクト名', taxons: [child_taxon]) }
 
-  describe "category_path(taxon.id)のとき" do
+  describe "子カテゴリーページのとき" do
     before do
       product.images << image
-      get category_path(taxon.id)
+      get category_path(child_taxon.id)
     end
 
     it 'プロダクト名が含まれること' do
@@ -18,30 +18,30 @@ RSpec.describe "Categories", type: :request do
     end
 
     it 'カテゴリーAが含んでいること' do
-      expect(response.body).to include 'カテゴリーA'
+      expect(response.body).to include(parent_taxon.name)
     end
 
     it 'カテゴリーBが含まれること' do
-      expect(response.body).to include 'カテゴリーB'
+      expect(response.body).to include(child_taxon.name)
     end
   end
 
-  describe "category_path(other_taxon.id)のとき" do
+  describe "親カテゴリーページのとき" do
     before do
       product.images << image
-      get category_path(other_taxon.id)
+      get category_path(parent_taxon.id)
+    end
+
+    it '子カテゴリーが含まれないこと' do
+      expect(response.body).not_to include(child_taxon.name)
     end
 
     it 'カテゴリーAを含んでいること' do
-      expect(response.body).to include 'カテゴリーA'
-    end
-
-    it 'カテゴリーBが含まれないこと' do
-      expect(response.body).not_to include 'カテゴリーB'
+      expect(response.body).to include(parent_taxon.name)
     end
 
     it 'プロダクト名が含まれること' do
-      expect(response.body).to include 'プロダクト名'
+      expect(response.body).to include(product.name)
     end
   end
 end

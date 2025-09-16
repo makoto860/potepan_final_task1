@@ -2,11 +2,10 @@
   <div class="Container">
     <h2 class="Category__title">CATEGORY</h2>
     <ul class="CategoryList">
-      <p>shared/home/_category.html.erb</p>
       <% @taxons.each do |taxon| %>
         <li class="CategoryItem">
           <div class="CategoryItem__image-wrapper">
-            <p>image_tag_taxon(taxon)</p>
+            <%= image_tag_taxon(taxon) %>
             <div class="CategoryItem__masking">
               <%= link_to 'VIEW', category_path(taxon.id), class: "CategoryItem__button" %>
             </div>

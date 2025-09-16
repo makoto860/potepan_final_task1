@@ -11,9 +11,9 @@ module ApplicationHelper
 
   TAXON_IMAGE_MAP = {
     'Clothing' => 'cloth',
-    'Caps'     => 'cap',
-    'Bags'     => 'bag',
-    'Mugs'     => 'tableware'
+    'Caps' => 'cap',
+    'Bags' => 'bag',
+    'Mugs' => 'tableware',
   }.freeze
 
   def image_name_for_taxon(taxon)

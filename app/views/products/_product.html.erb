@@ -1,6 +1,6 @@
 <li class="CategoryProduct">
   <%= link_to product_path(product.id) do %>
-    <%= image_tag product.images.first.attachment(:product), class: 'CategoryProduct__image' %>
+    <%= product.image_tag_html.html_safe %>
     <p class="CategoryProduct__name">
       <%= product.name %>
     </p>

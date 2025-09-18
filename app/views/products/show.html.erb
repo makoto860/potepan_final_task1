@@ -9,7 +9,7 @@
     <div class="ProductSlider">
       <div class="ProductSlider__carousel slide" data-ride="carousel">
         <div class="carousel-inner">
-          <%= image_tag @product.images.first.attachment(:product), class: 'ProductSlider__image' %>
+          <%= @product.image_tag_html %>
         </div>
       </div>
     </div>

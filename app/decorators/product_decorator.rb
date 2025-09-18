@@ -1,4 +1,6 @@
-class ProductDecorator < SimpleDelegator
+#app/decorators/product_decorator.rb
+class ProductDecorator < Draper::Decorator
+
   def image_url(style = :product)
     images.first&.attachment&.url(style)
   end

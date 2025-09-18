@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :load_all_taxons
   include ActiveStorage::SetCurrent
+  include Draper::ViewHelpers
 
   protect_from_forgery with: :exception
 

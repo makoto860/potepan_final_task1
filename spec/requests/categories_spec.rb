@@ -1,3 +1,4 @@
+#requests/categories_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Categories", type: :request do
@@ -10,13 +11,7 @@ RSpec.describe "Categories", type: :request do
     before do
       get category_path(other_parent_taxon.id)
     end
--
-Categories 別カテゴリーページのとき 別カテゴリーの商品名が表示されること
-     Failure/Error:
-     # NoMethodError:
-     #   undefined method `id' for an instance of ProductDecorator
-     #   ./app/views/products/_product.html.erb:2
--
+
     it '別カテゴリーの商品名が表示されること' do
       expect(response.body).to include '別カテゴリーの商品名'
     end

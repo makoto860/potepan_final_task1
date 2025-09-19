@@ -78,4 +78,6 @@ gem 'aws-sdk-s3', '~> 1'
 
 group :test do
   gem 'capybara'
+  gem 'selenium-webdriver'
+  gem 'webdrivers'
 end

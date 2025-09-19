@@ -1,3 +1,4 @@
+# docker-compose.yml
 version: "3"
 volumes:
   mysql_data:
@@ -28,8 +29,13 @@ services:
       MYSQL_USERNAME: root
       MYSQL_PASSWORD: password
       MYSQL_HOST: mysql
+      # 追加
+      SELENIUM_DRIVER_URL: "http://selenium_chrome:4444/wd/hub"
+      # SELENIUM_DRIVER_URL: "http://chrome:4444/wd/hub"
     depends_on:
       - mysql
+      # 追加
+      - chrome
     networks:
       - default
     volumes:
@@ -44,3 +50,7 @@ services:
     tty: true
     stdin_open: true
     command: bundle exec rails server -b 0.0.0.0
+  chrome:
+    image: seleniarm/standalone-chromium
+    ports:
+      - 4444:4444

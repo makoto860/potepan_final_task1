@@ -1,14 +1,22 @@
 require 'rails_helper'
 
 RSpec.describe "カテゴリーページ", type: :system do
-  let(:image) { create(:image) }
-  let(:root_taxon) { create(:taxon, name: 'ルート', parent: nil) }
+  let(:root_taxon) { create(:taxon, name: 'Categories', parent: nil) }
   let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
   let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
   let!(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
 
-  before do
-    product.images << image
+  describe "ヘッダーNavigationMenuListのテストをしたい" do
+    before do
+      visit category_path(other_taxon.id)
+    end
+
+    it "ヘッダーに最上位カテゴリ直下のカテゴリーが表示されること", js: true do
+      expect(page).to have_selector('.NavigationMenuList', wait: 5)
+      within(".NavigationMenuList") do
+        expect(page).to have_content other_taxon.name
+      end
+    end
   end
 
   describe "複数階層ある状態のパンくず" do

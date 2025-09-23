@@ -37,10 +37,6 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 
-# require 'webdrivers'
-# Webdrivers.chrome.binary = '/Applications/Google\ Chrome.app/Contents'
-# '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-
 RSpec.configure do |config|
   config.before(:each, type: :system) do
     driven_by :rack_test
@@ -51,15 +47,11 @@ RSpec.configure do |config|
       case RbConfig::CONFIG['host_os']
       when /darwin/
         '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-      when /linux/
-        '/usr/bin/google-chrome'
-      else
-        nil
       end
 
     Capybara.register_driver :remote_chrome do |app|
       chrome_options = Selenium::WebDriver::Chrome::Options.new
-      chrome_options.binary = chrome_binary_path if chrome_binary_path
+      chrome_options.binary = chrome_binary_path
 
       chrome_options.add_argument('--headless')
       chrome_options.add_argument('--disable-gpu')
@@ -76,11 +68,6 @@ RSpec.configure do |config|
     end
 
     Capybara.javascript_driver = :remote_chrome
-  else
-    # ローカル用に webdrivers を使った headless chrome を設定（必要なら）
-    require 'webdrivers' # 自動で chromedriver をダウンロード
-
-    Capybara.javascript_driver = :selenium_chrome_headless
   end
 
   config.include FactoryBot::Syntax::Methods

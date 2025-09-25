@@ -1,3 +1,4 @@
+# spec/system/categories_spec.rb
 require 'rails_helper'
 
 RSpec.describe "カテゴリーページ", type: :system do
@@ -9,14 +10,13 @@ RSpec.describe "カテゴリーページ", type: :system do
   describe "複数階層ある状態のパンくず" do
     before do
       visit category_path(other_taxon.id)
-      puts page.body
     end
 
     it "パンくずリストにホームが表示されており、クリックでトップに遷移できること" do
-      within('.Breadcrumb') do
+      within('ul.Breadcrumb') do
         click_on 'ホーム'
-        expect(current_path).to eq root_path
       end
+      expect(current_path).to eq root_path
     end
 
     it 'プロダクト名が表示されないこと' do
@@ -25,26 +25,26 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
-    it 'カテゴリーAリンクが表示されること' do
+    it '別カテゴリーリンクが表示されること' do
       within('.Breadcrumb') do
         expect(page).to have_link '別カテゴリー'
       end
     end
 
-    it 'カテゴリーBリンクが表示されないこと' do
+    it '子カテゴリーリンクが表示されないこと' do
       within('.Breadcrumb') do
         expect(page).not_to have_link '子カテゴリー'
       end
     end
 
-    it "カテゴリーAリンクが表示されること" do
+    it "別カテゴリーリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
         expect(page).to have_link '別カテゴリー'
       end
     end
 
-    it "カテゴリーBリンクが表示されること" do
+    it "子カテゴリーリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
         expect(page).to have_link '子カテゴリー'
@@ -52,7 +52,7 @@ RSpec.describe "カテゴリーページ", type: :system do
     end
   end
 
-  describe "ヘッダーNavigationMenuListのテストをしたい" do
+  describe "ヘッダーNavigationMenuListのテスト" do
     before do
       visit category_path(other_taxon.id)
     end
@@ -81,26 +81,26 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
-    it 'カテゴリーAが表示されること' do
+    it '別カテゴリーが表示されること' do
       within('.CategoriesTitle') do
         expect(page).to have_content '別カテゴリー'
       end
     end
 
-    it 'カテゴリーBが表示されないこと' do
+    it '子カテゴリーが表示されないこと' do
       within('.CategoriesTitle') do
         expect(page).not_to have_content '子カテゴリー'
       end
     end
 
-    it 'カテゴリーAが表示されないこと' do
+    it '別カテゴリーが表示されないこと' do
       visit category_path(taxon.id)
       within('.CategoriesTitle') do
         expect(page).not_to have_content '別カテゴリー'
       end
     end
 
-    it 'カテゴリーBが表示されること' do
+    it '子カテゴリーが表示されること' do
       visit category_path(taxon.id)
       within('.CategoriesTitle') do
         expect(page).to have_content '子カテゴリー'

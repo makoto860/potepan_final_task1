@@ -22,6 +22,7 @@ module ApplicationHelper
 
   def image_tag_taxon(taxon)
     image_name = image_name_for_taxon(taxon)
+    return "" if image_name.nil?
     image_tag("home/category/#{image_name}.jpg", { alt: taxon.name })
   end
 end

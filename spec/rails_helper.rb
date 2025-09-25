@@ -1,4 +1,3 @@
-# rails_helper.rb
 # frozen_string_literal: true
 
 # This file is copied to spec/ when you run 'rails generate rspec:install'
@@ -66,10 +65,8 @@ RSpec.configure do |config|
         capabilities: chrome_options
       )
     end
-
     Capybara.javascript_driver = :remote_chrome
   end
-
   config.include FactoryBot::Syntax::Methods
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_path = Rails.root.join('spec/fixtures')

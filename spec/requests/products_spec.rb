@@ -2,11 +2,11 @@ require 'rails_helper'
 
 RSpec.describe "Products", type: :request do
   describe "パンくずリストの表示" do
-    let!(:root_taxon) { create(:taxon, name: '最上位カテゴリ', parent: nil) }
-    let!(:taxon) { create(:taxon, parent: root_taxon) }
-    let!(:different_category) { create(:taxon, name: "other", parent: taxon) }
-    let!(:ancestor_category) { create(:taxon, parent: different_category) }
-    let!(:product) { create(:product, taxons: [taxon]) }
+    let(:root_taxon) { create(:taxon, name: 'ルート', parent: nil) }
+    let(:taxon) { create(:taxon, parent: root_taxon) }
+    let(:different_category) { create(:taxon, name: "other", parent: taxon) }
+    let(:ancestor_category) { create(:taxon, parent: different_category) }
+    let(:product) { create(:product, taxons: [taxon]) }
 
     before { get product_path(product.id) }
 
@@ -32,7 +32,7 @@ RSpec.describe "Products", type: :request do
     it '正常に別カテゴリーの商品名が取得できていること' do
       expect(response.body).to include 'プロダクト名'
     end
-  
+
     it '商品詳細ページが表示できること' do
       expect(response).to have_http_status(:ok)
     end

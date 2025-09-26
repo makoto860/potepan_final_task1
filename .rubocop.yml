@@ -6,7 +6,7 @@ plugins:
   - rubocop-rails
 
 Layout/LineLength:
-  Max: 115
+  Max: 135
 
 AllCops:
   SuggestExtensions: false

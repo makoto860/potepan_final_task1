@@ -1,4 +1,3 @@
-# docker-compose.yml
 version: "3"
 volumes:
   mysql_data:
@@ -31,7 +30,6 @@ services:
       MYSQL_HOST: mysql
       # 追加
       SELENIUM_DRIVER_URL: "http://selenium_chrome:4444/wd/hub"
-      # SELENIUM_DRIVER_URL: "http://chrome:4444/wd/hub"
     depends_on:
       - mysql
       # 追加

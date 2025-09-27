@@ -1,18 +1,16 @@
 require 'rails_helper'
 
 RSpec.describe "商品ページ", type: :system do
-  let(:image) { create(:image) }
   let(:root_taxon) { create(:taxon, name: 'ルート', parent: nil) }
   let(:other_taxon) { create(:taxon, name: 'カテゴリーA', parent: root_taxon) }
   let(:taxon) { create(:taxon, name: 'カテゴリーB', parent: other_taxon) }
   let!(:product) { create(:product, name: 'プロダクト名', taxons: [taxon]) }
 
   before do
-    product.images << image
     visit product_path(product.id)
   end
 
-  describe "Container ProductsContainer内ののテスト" do
+  describe "Container ProductsContainerクラスのテスト" do
     it "プロダクト名が表示されること" do
       within('.ProductDetail__name') do
         expect(page).to have_content 'プロダクト名'

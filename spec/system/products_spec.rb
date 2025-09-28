@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe "商品ページ", type: :system do
-  let(:root_taxon) { create(:taxon, parent: nil) }
-  let(:other_taxon) { create(:taxon, parent: root_taxon) }
+  let(:root) { create(:taxon, parent: nil) }
+  let(:other_taxon) { create(:taxon, parent: root) }
   let(:taxon) { create(:taxon, name: '子カテゴリー', parent: other_taxon) }
   let!(:product) { create(:product, taxons: [taxon]) }
 

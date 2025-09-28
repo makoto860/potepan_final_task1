@@ -4,7 +4,7 @@ RSpec.describe "Products", type: :request do
   describe "breadcrumbのテスト" do
     let(:root_taxon) { create(:taxon, name: 'root', parent: nil) }
     let(:taxon) { create(:taxon, parent: root_taxon) }
-    let(:different_category) { create(:taxon, name: "other", parent: taxon) }
+    let(:different_category) { create(:taxon, name: "diffrent", parent: taxon) }
     let(:ancestor_category) { create(:taxon, parent: different_category) }
     let(:product) { create(:product, taxons: [taxon]) }
 

@@ -15,7 +15,7 @@ RSpec.describe "Categories/show/:id", type: :request do
       expect(response.body).to include other_product.name
     end
 
-    it '子カテゴリーが含まれないこと' do
+    it '祖先カテゴリーが含まれないこと' do
       expect(response.body).not_to include(ancestor_category.name)
     end
 
@@ -37,7 +37,7 @@ RSpec.describe "Categories/show/:id", type: :request do
       expect(response.body).not_to include(different_category.name)
     end
 
-    it '子カテゴリーが含まれること' do
+    it '祖先カテゴリーが含まれること' do
       expect(response.body).to include(ancestor_category.name)
     end
   end

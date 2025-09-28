@@ -1,11 +1,12 @@
+<% decorated = ProductDecorator.decorate(product) %>
 <li class="CategoryProduct">
-  <%= link_to product_path(product.id) do %>
-    <%= product.image_tag_html.html_safe %>
+  <%= link_to product_path(decorated) do %>
+    <%= decorated.image_tag_html %>
     <p class="CategoryProduct__name">
-      <%= product.name %>
+      <%= decorated.name %>
     </p>
     <span class="CategoryProduct__price">
-      <%= product.display_price %>
+      <%= decorated.display_price %>
     </span>
   <% end %>
 </li>

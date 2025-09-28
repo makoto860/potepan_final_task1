@@ -16,13 +16,15 @@ module ApplicationHelper
     'Mugs' => 'tableware',
   }.freeze
 
-  def image_name_for_taxon(taxon)
-    TAXON_IMAGE_MAP[taxon.name]
-  end
-
   def image_tag_taxon(taxon)
     image_name = image_name_for_taxon(taxon)
     return "" if image_name.nil?
     image_tag("home/category/#{image_name}.jpg", { alt: taxon.name })
+  end
+
+  private
+
+  def image_name_for_taxon(taxon)
+    TAXON_IMAGE_MAP[taxon.name]
   end
 end

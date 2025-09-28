@@ -5,10 +5,6 @@ class ProductDecorator < Draper::Decorator
     images.first&.attachment&.url(style)
   end
 
-  def has_image?
-    images.any?
-  end
-
   def image_tag_html(style: :product)
     return '' unless has_image?
 
@@ -17,5 +13,11 @@ class ProductDecorator < Draper::Decorator
       class: 'CategoryProduct__image',
       alt: name
     )
+  end
+
+  private
+
+  def has_image?
+    images.any?
   end
 end

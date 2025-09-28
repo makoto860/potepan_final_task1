@@ -7,12 +7,12 @@ RSpec.describe "カテゴリーページ", type: :system do
   let!(:product) { create(:product, price: 1, taxons: [taxon]) }
   let!(:other_product) { create(:product, price: 2, taxons: [other_taxon]) }
 
-  describe "複数階層ある状態のパンくず" do
+  describe "breadcrumbのテスト" do
     before do
       visit category_path(other_taxon.id)
     end
 
-    it '別カテゴリーリンクが表示されること' do
+    it 'パンくずリストで別カテゴリーリンクが表示されること' do
       within('.Breadcrumb') do
         expect(page).to have_link(other_taxon.name)
       end
@@ -25,32 +25,32 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
-    it '商品名が表示されないこと' do
+    it 'パンくずリストに別カテゴリーの商品名が表示されないこと' do
       within('.Breadcrumb') do
         expect(page).not_to have_content(product.name)
       end
     end
 
-    it '別カテゴリーリンクが表示されること' do
+    it 'パンくずリストに別カテゴリーリンクが表示されること' do
       within('.Breadcrumb') do
         expect(page).to have_link(other_taxon.name)
       end
     end
 
-    it '子カテゴリーリンクが表示されないこと' do
+    it 'パンくずリストにtaxonリンクが表示されないこと' do
       within('.Breadcrumb') do
         expect(page).not_to have_link(taxon.name)
       end
     end
 
-    it "別カテゴリーリンクが表示されること" do
+    it "パンくずリストに別カテゴリーリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
         expect(page).to have_link(other_taxon.name)
       end
     end
 
-    it "子カテゴリーリンクが表示されること" do
+    it "パンくずリストにtaxonリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
         expect(page).to have_link(taxon.name)
@@ -58,7 +58,7 @@ RSpec.describe "カテゴリーページ", type: :system do
     end
   end
 
-  describe "NavigationMenuListのテスト" do
+  describe "NavigationMenuListクラスのテスト" do
     before do
       visit category_path(other_taxon.id)
     end
@@ -76,7 +76,7 @@ RSpec.describe "カテゴリーページ", type: :system do
     end
   end
 
-  describe "CategoryProducts__listクラス以下のテスト" do
+  describe "CategoryProducts__listクラスのテスト" do
     before do
       visit category_path(other_taxon.id)
     end
@@ -108,7 +108,7 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
-    it '子カテゴリーが表示されないこと' do
+    it 'taxon名が表示されないこと' do
       within('.CategoriesTitle') do
         expect(page).not_to have_content(taxon.name)
       end
@@ -121,7 +121,7 @@ RSpec.describe "カテゴリーページ", type: :system do
       end
     end
 
-    it '子カテゴリーが表示されること' do
+    it 'taxon名が表示されること' do
       visit category_path(taxon.id)
       within('.CategoriesTitle') do
         expect(page).to have_content(taxon.name)

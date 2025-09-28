@@ -18,27 +18,27 @@ RSpec.describe "商品ページ", type: :system do
     end
   end
 
-  describe "複数階層ある状態のパンくず" do
-    it "カテゴリーBクリックでカテゴリーB一覧へ遷移すること" do
+  describe "breadcrumbのテスト" do
+    it "パンくずで子カテゴリークリックで子カテゴリ一覧へ遷移すること" do
       within('.Breadcrumb') do
         click_on taxon.name
         expect(current_path).to eq category_path(taxon.id)
       end
     end
 
-    it "カテゴリーAリンクが表示されること" do
+    it "パンくずでother_taxonリンクが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link(other_taxon.name)
       end
     end
 
-    it "カテゴリーBリンクが表示されること" do
+    it "パンくずで子カテゴリーリンクが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link(taxon.name)
       end
     end
 
-    it "プロダクト名が表示されること" do
+    it "パンくずでプロダクト名が表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_content(product.name)
       end

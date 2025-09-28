@@ -6,7 +6,7 @@ RSpec.describe "Categories/show/:id", type: :request do
   let(:child_taxon) { create(:taxon, parent: other_parent_taxon) }
   let!(:other_product) { create(:product, taxons: [other_parent_taxon]) }
 
-  describe "別カテゴリーページのとき" do
+  describe "other_parent_taxon,カテゴリーページのとき" do
     before do
       get category_path(other_parent_taxon.id)
     end
@@ -24,7 +24,7 @@ RSpec.describe "Categories/show/:id", type: :request do
     end
   end
 
-  describe "子カテゴリーページのとき" do
+  describe "child_taxon,カテゴリーページのとき" do
     before do
       get category_path(child_taxon.id)
     end

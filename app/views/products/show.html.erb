@@ -1,6 +1,6 @@
 <% provide(:title, @product.name) %>
 <div class="Container ProductsContainer">
-  <%= render 'shared/breadcrumb', category: @categories do %>
+  <%= render 'shared/breadcrumb', categories: @categories do %>
     <li class="Breadcrumb__item" aria-current="page">
       <%= @product.name %>
     </li>

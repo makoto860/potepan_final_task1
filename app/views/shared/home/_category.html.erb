@@ -2,7 +2,7 @@
   <div class="Container">
     <h2 class="Category__title">CATEGORY</h2>
     <ul class="CategoryList">
-      <% @taxons.each do |taxon| %>
+      <% taxons.each do |taxon| %>
         <li class="CategoryItem">
           <div class="CategoryItem__image-wrapper">
             <%= image_tag_taxon(taxon) %>

@@ -1,25 +1,25 @@
 require 'rails_helper'
 
-RSpec.describe "Categories", type: :request do
-  let(:taxonomy_root) { create(:taxon, name: 'ルート', parent: nil) }
-  let(:other_parent_taxon) { create(:taxon, name: '別カテゴリー') }
-  let(:child_taxon) { create(:taxon, name: '子カテゴリー', parent: other_parent_taxon) }
-  let!(:other_product) { create(:product, name: '別カテゴリーの商品名', taxons: [other_parent_taxon]) }
+RSpec.describe "Categories/show/:id", type: :request do
+  let(:root_taxon) { create(:taxon, name: 'root', parent: nil) }
+  let(:other_parent_taxon) { create(:taxon, name: 'other') }
+  let(:child_taxon) { create(:taxon, parent: other_parent_taxon) }
+  let!(:other_product) { create(:product, taxons: [other_parent_taxon]) }
 
   describe "別カテゴリーページのとき" do
     before do
       get category_path(other_parent_taxon.id)
     end
 
-    it '別カテゴリーの商品名が表示されること' do
-      expect(response.body).to include '別カテゴリーの商品名'
+    it '別カテゴリーの商品名が含まれること' do
+      expect(response.body).to include other_product.name
     end
 
-    it '子カテゴリーが表示されないこと' do
+    it '子カテゴリーが含まれないこと' do
       expect(response.body).not_to include(child_taxon.name)
     end
 
-    it '別カテゴリーが表示されること' do
+    it '別カテゴリーが含まれること' do
       expect(response.body).to include(other_parent_taxon.name)
     end
   end
@@ -29,15 +29,15 @@ RSpec.describe "Categories", type: :request do
       get category_path(child_taxon.id)
     end
 
-    it "別カテゴリーの商品名が表示されないこと" do
-      expect(response.body).not_to include '別カテゴリーの商品名'
+    it "別カテゴリーの商品名が含まれないこと" do
+      expect(response.body).not_to include other_product.name
     end
 
-    it '別カテゴリーが表示されないこと' do
+    it '別カテゴリーが含まれないこと' do
       expect(response.body).not_to include(other_parent_taxon.name)
     end
 
-    it '子カテゴリーが表示されること' do
+    it '子カテゴリーが含まれること' do
       expect(response.body).to include(child_taxon.name)
     end
   end

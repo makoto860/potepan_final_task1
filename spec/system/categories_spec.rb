@@ -3,9 +3,9 @@ require 'rails_helper'
 RSpec.describe "カテゴリーページ", type: :system do
   let(:root_taxon) { create(:taxon, name: 'Categories', parent: nil) }
   let(:other_taxon) { create(:taxon, name: '別カテゴリー', parent: root_taxon) }
-  let(:taxon) { create(:taxon, name: '子カテゴリー', parent: other_taxon) }
-  let!(:product) { create(:product, name: '商品名', price: 1, taxons: [taxon]) }
-  let!(:other_product) { create(:product, name: '別カテゴリーの商品名', price: 2, taxons: [other_taxon]) }
+  let(:taxon) { create(:taxon, parent: other_taxon) }
+  let!(:product) { create(:product, price: 1, taxons: [taxon]) }
+  let!(:other_product) { create(:product, price: 2, taxons: [other_taxon]) }
 
   describe "複数階層ある状態のパンくず" do
     before do
@@ -14,7 +14,7 @@ RSpec.describe "カテゴリーページ", type: :system do
 
     it '別カテゴリーリンクが表示されること' do
       within('.Breadcrumb') do
-        expect(page).to have_link '別カテゴリー'
+        expect(page).to have_link(other_taxon.name)
       end
     end
 
@@ -27,33 +27,33 @@ RSpec.describe "カテゴリーページ", type: :system do
 
     it '商品名が表示されないこと' do
       within('.Breadcrumb') do
-        expect(page).not_to have_content '商品名'
+        expect(page).not_to have_content(product.name)
       end
     end
 
     it '別カテゴリーリンクが表示されること' do
       within('.Breadcrumb') do
-        expect(page).to have_link '別カテゴリー'
+        expect(page).to have_link(other_taxon.name)
       end
     end
 
     it '子カテゴリーリンクが表示されないこと' do
       within('.Breadcrumb') do
-        expect(page).not_to have_link '子カテゴリー'
+        expect(page).not_to have_link(taxon.name)
       end
     end
 
     it "別カテゴリーリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
-        expect(page).to have_link '別カテゴリー'
+        expect(page).to have_link(other_taxon.name)
       end
     end
 
     it "子カテゴリーリンクが表示されること" do
       visit category_path(taxon.id)
       within('.Breadcrumb') do
-        expect(page).to have_link '子カテゴリー'
+        expect(page).to have_link(taxon.name)
       end
     end
   end
@@ -104,27 +104,27 @@ RSpec.describe "カテゴリーページ", type: :system do
 
     it '別カテゴリーの商品名が表示されること' do
       within('.CategoryProducts__list') do
-        expect(page).to have_content '別カテゴリーの商品名'
+        expect(page).to have_content(other_product.name)
       end
     end
 
     it '子カテゴリーが表示されないこと' do
       within('.CategoriesTitle') do
-        expect(page).not_to have_content '子カテゴリー'
+        expect(page).not_to have_content(taxon.name)
       end
     end
 
     it '別カテゴリーが表示されないこと' do
       visit category_path(taxon.id)
       within('.CategoriesTitle') do
-        expect(page).not_to have_content '別カテゴリー'
+        expect(page).not_to have_content(other_taxon.name)
       end
     end
 
     it '子カテゴリーが表示されること' do
       visit category_path(taxon.id)
       within('.CategoriesTitle') do
-        expect(page).to have_content '子カテゴリー'
+        expect(page).to have_content(taxon.name)
       end
     end
   end

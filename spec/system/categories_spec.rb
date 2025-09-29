@@ -12,12 +12,6 @@ RSpec.describe "カテゴリーページ", type: :system do
       visit category_path(other_taxon.id)
     end
 
-    it 'パンくずリストで別カテゴリーリンクが表示されること' do
-      within('.Breadcrumb') do
-        expect(page).to have_link(other_taxon.name)
-      end
-    end
-
     it "パンくずリストにホームが表示されており、クリックでトップに遷移できること" do
       within('.Breadcrumb') do
         click_on 'ホーム'

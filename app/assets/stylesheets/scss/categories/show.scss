@@ -1,29 +1,13 @@
-//@media screen and (min-width: 1440px) and (max-width: 1920px) {
-//  .CategoriesContainer {
-//    width: calc(100% - 116px * 2);
-//  }
-//}
-
-@media screen and (min-width: 1152px) and (max-width: 1440px) {
+@media screen and (min-width: 1440px) and (max-width: 1920px) {
   .CategoriesContainer {
     width: calc(100% - 116px * 2);
-    max-width: none; /* max-widthの制限を解除 */
   }
 }
 
 .CategoriesContainer {
   margin: 0 auto 128px;
-  max-width: 1194px;
+  max-width: 1440px;
 }
-
-
-
-
-
-
-
-
-
 
 .Breadcrumb {
   column-gap: 10px;

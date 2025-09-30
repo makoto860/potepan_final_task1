@@ -1,12 +1,12 @@
-@media screen and (min-width: 1440px) and (max-width: 1920px) {
-  .CategoriesContainer {
-    width: calc(100% - 116px * 2);
-  }
+@media screen and (min-width: 1152px) and (max-width: 1440px) {
+    .CategoriesContainer {
+        width: calc(100% - 116px * 2);
+    }
 }
 
 .CategoriesContainer {
-  margin: 0 auto 128px;
-  max-width: 1440px;
+    margin: 0 auto 128px;
+    max-width: 1194px;
 }
 
 .Breadcrumb {

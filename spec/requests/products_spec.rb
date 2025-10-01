@@ -18,7 +18,7 @@ RSpec.describe "Products", type: :request do
       expect(response.body).not_to include different_category.name
     end
 
-    it "パンくずで祖先カテゴリが含まないこと" do
+    it "パンくずで祖先カテゴリが含まれること" do
       expect(response.body).to include ancestor_category.name
     end
   end
@@ -29,7 +29,7 @@ RSpec.describe "Products", type: :request do
 
     before { get product_path(product.id) }
 
-    it '正常に別カテゴリーの商品名が含まれること' do
+    it '正常に商品名が含まれること' do
       expect(response.body).to include product.name
     end
 

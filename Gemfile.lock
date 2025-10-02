@@ -50,10 +50,6 @@ GEM
       rexml (~> 3.3, >= 3.3.4)
     activemodel (6.1.7.10)
       activesupport (= 6.1.7.10)
-    activemodel-serializers-xml (1.0.3)
-      activemodel (>= 5.0.0.a)
-      activesupport (>= 5.0.0.a)
-      builder (~> 3.1)
     activerecord (6.1.7.10)
       activemodel (= 6.1.7.10)
       activesupport (= 6.1.7.10)
@@ -154,13 +150,6 @@ GEM
     diff-lcs (1.6.2)
     discard (1.4.0)
       activerecord (>= 4.2, < 9.0)
-    draper (4.0.4)
-      actionpack (>= 5.0)
-      activemodel (>= 5.0)
-      activemodel-serializers-xml (>= 1.0)
-      activesupport (>= 5.0)
-      request_store (>= 1.0)
-      ruby2_keywords
     erubi (1.13.1)
     execjs (2.10.0)
     factory_bot (6.5.5)
@@ -355,8 +344,6 @@ GEM
     rb-inotify (0.11.1)
       ffi (~> 1.0)
     regexp_parser (2.11.2)
-    request_store (1.7.0)
-      rack (>= 1.4)
     responders (3.1.1)
       actionpack (>= 5.2)
       railties (>= 5.2)
@@ -429,7 +416,6 @@ GEM
     ruby-vips (2.2.5)
       ffi (~> 1.12)
       logger
-    ruby2_keywords (0.0.5)
     rubyzip (3.1.0)
     sass-rails (6.0.0)
       sassc-rails (~> 2.1, >= 2.1.1)
@@ -599,7 +585,6 @@ DEPENDENCIES
   bootsnap
   byebug
   capybara
-  draper
   factory_bot_rails
   jbuilder (~> 2.11)
   listen (>= 3.0.5, < 4.0)

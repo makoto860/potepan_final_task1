@@ -1,6 +1,13 @@
 <% provide(:title, @taxon.name) %>
 <div class="CategoriesContainer">
-  <%= render 'shared/breadcrumb', categories: @categories %>
+  <ul class="Breadcrumb">
+    <%= render 'shared/breadcrumb' %>
+    <% @categories.each do |category| %>
+      <li class="Breadcrumb__item">
+        <%= link_to category.name, category_path(category.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
+      </li>
+    <% end %>
+  </ul>
   <h1 class="CategoriesTitle"><%= @taxon.name %></h1>
   <section class="CategoryProducts">
     <ul class="CategoryProducts__list">

@@ -1,10 +1,16 @@
 <% provide(:title, @product.name) %>
 <div class="Container ProductsContainer">
-  <%= render 'shared/breadcrumb', categories: @categories do %>
+  <ul class="Breadcrumb">
+    <%= render 'shared/breadcrumb' %>
+    <% @categories.each do |category| %>
+      <li class="Breadcrumb__item">
+        <%= link_to category.name, category_path(category.id), class: "Breadcrumb__item Breadcrumb__item--link" %>
+      </li>
+    <% end %>
     <li class="Breadcrumb__item" aria-current="page">
       <%= @product.name %>
     </li>
-  <% end %>
+  </ul>
   <div class="ProductWrapper">
     <div class="ProductSlider">
       <div class="ProductSlider__carousel slide" data-ride="carousel">

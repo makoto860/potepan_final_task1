@@ -1,7 +1,6 @@
 class ApplicationController < ActionController::Base
   before_action :load_all_taxons
   include ActiveStorage::SetCurrent
-  # include Draper::ViewHelpers
 
   protect_from_forgery with: :exception
 
@@ -17,8 +16,6 @@ class ApplicationController < ActionController::Base
 
   private
 
-  # name: "Categories"のデータは必ず存在するので&と|| []は必要ありません。
-  # テストが通らないために修正しているのであればテストデータ設計を見直してください
   def load_all_taxons
     @taxons = Spree::Taxon.find_by(name: "Categories").children
   end

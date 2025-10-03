@@ -16,8 +16,7 @@
       <div class="ProductSlider__carousel slide" data-ride="carousel">
         <div class="carousel-inner">
 
-          前の実装のほうが適切なので戻したいです（class以外）。image_tagで画像表示していることが明確だからです
-          <%= image_tag @product.images.first.attachment(:product), class: 'ProductSlider__image' %>
+        <%= image_tag @product.images.first.attachment(:product), class: 'ProductSlider__image' %>
 
         </div>
       </div>

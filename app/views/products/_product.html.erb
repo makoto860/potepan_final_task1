@@ -1,11 +1,11 @@
 <li class="CategoryProduct">
   <%= link_to product_path(product.id) do %>
-    <%= product.image_tag %>
+    <%= image_tag product.images.first.attachment(:product), class: 'CategoryProduct__image' %>
     <p class="CategoryProduct__name">
-      <%= decorated.name %>
+      <%= product.name %>
     </p>
     <span class="CategoryProduct__price">
-      <%= decorated.display_price %>
+      <%= product.display_price %>
     </span>
   <% end %>
 </li>

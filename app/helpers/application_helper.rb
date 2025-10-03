@@ -18,8 +18,6 @@ module ApplicationHelper
 
   def image_tag_taxon(taxon)
     image_name = image_name_for_taxon(taxon)
-    # そもそもTAXON_IMAGE_MAPのkeyに指定されている文字列以外のtaxon.nameが入ってくることが問題なので、データ取得側で修正してください
-    # return "" if image_name.nil?
     image_tag("home/category/#{image_name}.jpg", { alt: taxon.name })
   end
 

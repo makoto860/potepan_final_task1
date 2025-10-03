@@ -17,7 +17,11 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
-    @taxons = Spree::Taxon.find_by(name: "Categories").children
+    root_taxon = Spree::Taxon.find_by(name: "Categories")
+    return @taxons = [] unless root_taxon
+
+    allowed_names = ApplicationHelper::TAXON_IMAGE_MAP.keys
+    @taxons = root_taxon.children.where(name: allowed_names)
   end
 
   def _render_404(e: nil)

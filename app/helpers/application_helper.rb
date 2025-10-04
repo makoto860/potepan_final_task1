@@ -15,14 +15,7 @@ module ApplicationHelper
       "#{page_title} - #{BASE_TITLE}"
     end
   end
-
-  def image_tag_taxon(taxon)
-    image_name = image_name_for_taxon(taxon)
-    return "" if image_name.nil?
-    image_tag("home/category/#{image_name}.jpg", { alt: taxon.name })
-  end
-
-  private
+  # ヘルパーは「**何を使うか（imageのファイル名）**」だけを提供し、「どう表示するか」はビューに任せるためimage_tag_taxon(taxon)削除
 
   def image_name_for_taxon(taxon)
     TAXON_IMAGE_MAP[taxon.name]

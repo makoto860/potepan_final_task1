@@ -17,9 +17,9 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
+    # 想定外のtaxon.nameを防ぐ
     root_taxon = Spree::Taxon.find_by(name: "Categories")
     return @taxons = [] unless root_taxon
-
     allowed_names = ApplicationHelper::TAXON_IMAGE_MAP.keys
     @taxons = root_taxon.children.where(name: allowed_names)
   end

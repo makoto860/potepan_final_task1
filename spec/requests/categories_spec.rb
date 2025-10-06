@@ -1,8 +1,9 @@
+# spec/repuests/categories_spec.rb
 require 'rails_helper'
 
-RSpec.describe "Categories/show/:id", type: :request do
+RSpec.describe "リクエスト/カテゴリースペック, Categories/show/:id", type: :request do
   let(:root_taxon) { create(:taxon, name: 'root', parent: nil) }
-  let(:other_parent_taxon) { create(:taxon, name: '別カテゴリ') }
+  let(:other_parent_taxon) { create(:taxon) }
   let(:taxon) { create(:taxon, name: '子カテゴリ', parent: other_parent_taxon) }
   let!(:other_product) { create(:product, name: '別カテゴリーの商品名', taxons: [other_parent_taxon]) }
 

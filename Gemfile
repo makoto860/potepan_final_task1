@@ -40,6 +40,9 @@ gem 'solidus_auth_devise'
 gem 'solidus_i18n'
 gem 'solidus_paypal_commerce_platform'
 
+# テスト用
+gem "launchy", "~> 3.1"
+
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'annotate'

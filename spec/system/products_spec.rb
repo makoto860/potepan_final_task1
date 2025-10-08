@@ -1,3 +1,4 @@
+# system/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "商品ページ", type: :system do

@@ -40,33 +40,6 @@ RSpec.configure do |config|
   config.before(:each, type: :system) do
     driven_by :rack_test
   end
-
-  if ENV["SELENIUM_DRIVER_URL"].present?
-    chrome_binary_path =
-      case RbConfig::CONFIG['host_os']
-      when /darwin/
-        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-      end
-
-    Capybara.register_driver :remote_chrome do |app|
-      chrome_options = Selenium::WebDriver::Chrome::Options.new
-      chrome_options.binary = chrome_binary_path
-
-      chrome_options.add_argument('--headless')
-      chrome_options.add_argument('--disable-gpu')
-      chrome_options.add_argument('--no-sandbox')
-      chrome_options.add_argument('--disable-dev-shm-usage')
-      chrome_options.add_argument('--window-size=1400,1400')
-
-      Capybara::Selenium::Driver.new(
-        app,
-        browser: :remote,
-        url: ENV["SELENIUM_DRIVER_URL"],
-        capabilities: chrome_options
-      )
-    end
-    Capybara.javascript_driver = :remote_chrome
-  end
   config.include FactoryBot::Syntax::Methods
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_path = Rails.root.join('spec/fixtures')

@@ -1,4 +1,3 @@
-# spec/repuests/categories_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Categories/show/:id", type: :request do
@@ -12,7 +11,7 @@ RSpec.describe "Categories/show/:id", type: :request do
       get category_path(other_parent_taxon.id)
     end
 
-    it '別カテゴリーの商品名が含まれること' do
+    it 'product.nameが含まれること' do
       expect(response.body).not_to include(product.name)
     end
 

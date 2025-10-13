@@ -15,7 +15,6 @@ module ApplicationHelper
       "#{page_title} - #{BASE_TITLE}"
     end
   end
-  # ヘルパーは「**何を使うか（imageのファイル名）**」だけを提供し、「どう表示するか」はビューに任せるためimage_tag_taxon(taxon)削除
 
   def image_name_for_taxon(taxon)
     TAXON_IMAGE_MAP[taxon.name]

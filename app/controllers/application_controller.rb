@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
-    # 想定外のtaxon.nameを防ぐ
+    # 存在しないデータtaxon.nameを除去、存在するデータだけ取得
     root_taxon = Spree::Taxon.find_by(name: "Categories")
     return @taxons = [] unless root_taxon
     allowed_names = ApplicationHelper::TAXON_IMAGE_MAP.keys

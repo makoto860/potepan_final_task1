@@ -1,10 +1,9 @@
-# system/products_spec.rb
 require 'rails_helper'
 
-RSpec.describe "商品ページ", type: :system do
+RSpec.describe "product/show/:id", type: :system do
   let(:root) { create(:taxon, parent: nil) }
   let(:other_taxon) { create(:taxon, parent: root) }
-  let(:taxon) { create(:taxon, name: '子カテゴリー', parent: other_taxon) }
+  let(:taxon) { create(:taxon, name: 'taxon', parent: other_taxon) }
   let!(:product) { create(:product, taxons: [taxon]) }
   let(:image) { create(:image) }
 
@@ -13,8 +12,8 @@ RSpec.describe "商品ページ", type: :system do
     visit product_path(product.id)
   end
 
-  describe "Container ProductsContainer CrassのTest" do
-    it "ProductDetail__name Crass内でproduct.nameが表示されること" do
+  describe "products/show Crass Container ProductsContainer Test" do
+    it "Crass ProductDetail__name, product.nameが表示されること" do
       within('.ProductDetail__name') do
         expect(page).to have_content(product.name)
       end
@@ -22,26 +21,26 @@ RSpec.describe "商品ページ", type: :system do
   end
 
   describe "Breadcrumb Test" do
-    it "Breadcrumbでtaxon.nameクリックでtaxon.name一覧へ遷移すること" do
+    it "Breadcrumb, taxon.name click, taxon.name一覧へ遷移すること" do
       within('.Breadcrumb') do
         click_on taxon.name
         expect(current_path).to eq category_path(taxon.id)
       end
     end
 
-    it "Breadcrumbでother_taxonリンクが表示されること" do
+    it "Breadcrumb, other_taxon linkが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link(other_taxon.name)
       end
     end
 
-    it "Breadcrumbでtaxon.nameリンクが表示されること" do
+    it "Breadcrumb, taxon.name linkが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link(taxon.name)
       end
     end
 
-    it "Breadcrumbでproduct.nameが表示されること" do
+    it "Breadcrumb, product.nameが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_content(product.name)
       end

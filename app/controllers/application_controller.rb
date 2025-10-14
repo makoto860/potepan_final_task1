@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base
-  CATEGORIES_ROOT_TAXON_NAME = "Categories"
+  CATEGORIES_ROOT_TAXON_NAME = "Categories".freeze
 
   before_action :load_all_taxons
   include ActiveStorage::SetCurrent

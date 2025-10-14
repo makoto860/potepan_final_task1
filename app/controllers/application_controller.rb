@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  CATEGORIES_ROOT_TAXON_NAME = "Categories"
+
   before_action :load_all_taxons
   include ActiveStorage::SetCurrent
 
@@ -17,9 +19,9 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
-    # 存在しないデータtaxon.nameを除去、存在するデータだけ取得
-    root_taxon = Spree::Taxon.find_by(name: "Categories")
+    root_taxon = Spree::Taxon.find_by(name: CATEGORIES_ROOT_TAXON_NAME)
     return @taxons = [] unless root_taxon
+    # 存在しないデータtaxon.nameを除去、存在するデータだけ取得。
     allowed_names = ApplicationHelper::TAXON_IMAGE_MAP.keys
     @taxons = root_taxon.children.where(name: allowed_names)
   end

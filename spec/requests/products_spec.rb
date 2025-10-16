@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
   describe "GET /products/:show" do
+    let!(:root_taxon) { create(:taxon, name: "Categories") }
     let(:taxon) { create(:taxon) }
     let!(:product) { create(:product, taxons: [taxon]) }
 

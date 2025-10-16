@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe "product/show/:id", type: :system do
-  let(:root) { create(:taxon, parent: nil) }
+  let(:root) { create(:taxon, name: "Categories") }
   let(:other_taxon) { create(:taxon, parent: root) }
   let(:taxon) { create(:taxon, name: 'taxon', parent: other_taxon) }
   let!(:product) { create(:product, taxons: [taxon]) }

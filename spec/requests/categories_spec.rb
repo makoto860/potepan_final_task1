@@ -15,9 +15,7 @@ RSpec.describe "Categories/show/:id", type: :request do
   end
 
   context "when other_parent_taxon.id" do
-
     before { get category_path(other_parent_taxon.id) }
-
     it 'product.nameが含まれないこと' do
       expect(response.body).not_to include(product.name)
     end

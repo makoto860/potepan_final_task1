@@ -1,6 +1,13 @@
 class ApplicationController < ActionController::Base
   CATEGORIES_ROOT_TAXON_NAME = "Categories".freeze
 
+  TAXON_IMAGE_MAP = {
+    'Clothing' => 'cloth',
+    'Caps' => 'cap',
+    'Bags' => 'bag',
+    'Mugs' => 'tableware',
+  }.freeze
+
   before_action :load_all_taxons
   include ActiveStorage::SetCurrent
 
@@ -21,7 +28,7 @@ class ApplicationController < ActionController::Base
   def load_all_taxons
     # "Categories"が存在しない場合は例外を出す。
     root_taxon = Spree::Taxon.find_by!(name: CATEGORIES_ROOT_TAXON_NAME)
-    allowed_names = ApplicationHelper::TAXON_IMAGE_MAP.keys
+    allowed_names = TAXON_IMAGE_MAP.keys
     @taxons = root_taxon.children.where(name: allowed_names)
   end
 

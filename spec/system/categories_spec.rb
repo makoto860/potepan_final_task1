@@ -9,38 +9,35 @@ RSpec.describe "categories/show/:id", type: :system do
     let!(:product) { create(:product, price: 1, taxons: [category]) }
 
     before do
-      visit category_path(deffernt_category.id)
+      visit category_path(category.id)
     end
 
     it "Breadcrumb, category.name linkが表示されること" do
-      visit category_path(category.id)
       within('.Breadcrumb') do
         expect(page).to have_link(category.name)
       end
     end
 
     it "Breadcrumb, deffent_category.nameが表示されること" do
-      visit category_path(category.id)
       within('.Breadcrumb') do
         expect(page).to have_link(deffernt_category.name)
       end
     end
 
     it 'Breadcrumb, category.name link表示されないこと' do
+      visit category_path(deffernt_category.id)
       within('ul.Breadcrumb') do
         expect(page).not_to have_link(category.name, href: category_path(category.id))
       end
     end
 
     it 'Breadcrumb, category.name link表示されること' do
-      visit category_path(category.id)
       within('.Breadcrumb') do
         expect(page).to have_link(category.name)
       end
     end
 
     it "Breadcrumb, ホームが表示されており、clickでホームに遷移できること" do
-      visit category_path(category.id)
       within('.Breadcrumb') do
         click_on 'ホーム'
         expect(current_path).to eq root_path
@@ -48,14 +45,12 @@ RSpec.describe "categories/show/:id", type: :system do
     end
 
     it 'Breadcrumb, product.name表示されないこと' do
-      visit category_path(category.id)
       within('.Breadcrumb') do
         expect(page).not_to have_content(product.name)
       end
     end
 
     it 'Breadcrumb, deffernt.name linkが表示されること' do
-      visit category_path(category.id)
       within('.Breadcrumb') do
         expect(page).to have_link(deffernt_category.name)
       end

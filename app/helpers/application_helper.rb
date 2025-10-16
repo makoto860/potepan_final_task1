@@ -1,13 +1,6 @@
 module ApplicationHelper
   BASE_TITLE = "BIGBAG Store".freeze
 
-  TAXON_IMAGE_MAP = {
-    'Clothing' => 'cloth',
-    'Caps' => 'cap',
-    'Bags' => 'bag',
-    'Mugs' => 'tableware',
-  }.freeze
-
   def full_title(page_title)
     if page_title.blank?
       BASE_TITLE
@@ -17,6 +10,7 @@ module ApplicationHelper
   end
 
   def image_name_for_taxon(taxon)
-    TAXON_IMAGE_MAP[taxon.name]
+    # ApplicationControllerに定義したTAXON_IMAGE_MAP画像
+    ApplicationController::TAXON_IMAGE_MAP[taxon.name]
   end
 end

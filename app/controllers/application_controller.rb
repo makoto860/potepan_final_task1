@@ -28,8 +28,7 @@ class ApplicationController < ActionController::Base
   def load_all_taxons
     # "Categories"が存在しない場合は例外を出す、rubocopを通すため_root_taxonと記述。
     _root_taxon = Spree::Taxon.find_by!(name: CATEGORIES_ROOT_TAXON_NAME)
-    allowed_names = TAXON_IMAGE_MAP.keys
-    @taxons = Spree::Taxon.where(name: allowed_names)
+    @taxons = Spree::Taxon.where(name: TAXON_IMAGE_MAP.keys)
   end
 
   def _render_404(e: nil)

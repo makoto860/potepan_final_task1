@@ -6,7 +6,20 @@ RSpec.describe "categories/show/:id", type: :system do
   describe ".Breadcrumb TEST" do
     let(:deffernt_category) { create(:taxon, parent: root) }
     let(:category) { create(:taxon, parent: deffernt_category) }
-    let!(:product) { create(:product, price: 1, taxons: [category]) }
+    # 「画像がない商品」がテスト対象に含まれないようにに実装
+    # 別カテゴリ商品に画像を付ける
+    let!(:product) do
+      product = create(:product, price: 1, taxons: [category])
+      create(:image, viewable: product.master)
+      product
+    end
+
+    # 他の別カテゴリ商品に画像を付ける
+    let!(:other_product) do
+      product = create(:product, price: 2, taxons: [deffernt_category])
+      create(:image, viewable: product.master)
+      product
+    end
 
     before do
       visit category_path(category.id)
@@ -57,38 +70,48 @@ RSpec.describe "categories/show/:id", type: :system do
     end
   end
 
-  describe "categories/show/id, ul Class CategoryProducts__list TEST" do
+  describe "categories/show/id, ul Class CategoryProducts__list, in products/_product TEST" do
     let(:other_taxon) { create(:taxon, parent: root) }
     let(:taxon) { create(:taxon, parent: other_taxon) }
-    # 画像がある商品を作成、ない場合除外され失敗する
+
+    # 別カテゴリ商品に画像を付ける
     let!(:product) do
-      create(:product, price: 1, taxons: [taxon]) do |product|
-        create(:image, viewable: product.master)
-      end
+      product = create(:product, price: 1, taxons: [taxon])
+      create(:image, viewable: product.master)
+      product
     end
-    # 他の別カテゴリ商品画像がある商品を作成、ない場合除外され失敗する
+
+    # 他の別カテゴリ商品に画像を付ける
     let!(:other_product) do
-      create(:product, price: 2, taxons: [other_taxon]) do |product|
-        create(:image, viewable: product.master)
-      end
+      product = create(:product, price: 2, taxons: [other_taxon])
+      create(:image, viewable: product.master)
+      product
     end
 
-    it "Class CategoryProducts__list, other_product.nameが表示されないこと" do
+    before do
       visit category_path(taxon.id)
+    end
+
+    it "別カテゴリ商品(product.name)が表示されること" do
       within(".CategoryProducts__list") do
-        expect(page).not_to have_content other_product.name
+        expect(page).to have_content product.name
       end
     end
 
-    it "Class CategoryProducts__list, product.nameが表示されること" do
+    it "Class CategoryProducts__list, 他の別カテゴリ商品(other_product.name)が表示されないこと" do
+      within(".CategoryProducts__list") do
+        expect(page).not_to have_content(other_product.name)
+      end
+    end
+
+    it "Class CategoryProducts__list, 別カテゴリ商品(product.name)が表示されること" do
       visit category_path(other_taxon.id)
       within(".CategoryProducts__list") do
         expect(page).to have_content(product.name)
       end
     end
 
-    it "Class CategoryProducts__list, other_product.display_priceが表示されないこと" do
-      visit category_path(taxon.id)
+    it "Class CategoryProducts__list, 他の別カテゴリ商品の価格(other_product.display_price)が表示されないこと" do
       within(".CategoryProducts__list") do
         expect(page).not_to have_content other_product.display_price
       end

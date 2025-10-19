@@ -26,7 +26,7 @@ class ApplicationController < ActionController::Base
   private
 
   def load_all_taxons
-    # 一度しか使わないので、変数を無記述。
+    # "Categories"の直下のタクソンカテゴリを表示したいため、"Categories"が存在しない場合は例外を発生させる
     Spree::Taxon.find_by!(name: CATEGORIES_ROOT_TAXON_NAME)
     @taxons = Spree::Taxon.where(name: TAXON_IMAGE_MAP.keys)
   end

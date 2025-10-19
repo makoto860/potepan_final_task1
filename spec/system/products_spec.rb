@@ -12,7 +12,7 @@ RSpec.describe "product/show/:id", type: :system do
     visit product_path(product.id)
   end
 
-  describe "products/show Crass Container ProductsContainer Test" do
+  describe "Crass Container ProductsContainer Test" do
     it "Crass ProductDetail__name, product.nameが表示されること" do
       within('.ProductDetail__name') do
         expect(page).to have_content(product.name)
@@ -20,27 +20,27 @@ RSpec.describe "product/show/:id", type: :system do
     end
   end
 
-  describe "Breadcrumb Test" do
-    it "Breadcrumb, taxon.name click, taxon.name一覧へ遷移すること" do
+  describe "shared/_breadcrumb.html.erb Test" do
+    it "Breadcrumbでtaxon.nameをクリックすると、そのカテゴリの商品一覧ページへ遷移すること" do
       within('.Breadcrumb') do
         click_on taxon.name
         expect(current_path).to eq category_path(taxon.id)
       end
     end
 
-    it "Breadcrumb, other_taxon linkが表示されること" do
+    it "Breadcrumbでother_taxon linkが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link(other_taxon.name)
       end
     end
 
-    it "Breadcrumb, taxon.name linkが表示されること" do
+    it "Breadcrumbでtaxon.name linkが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_link(taxon.name)
       end
     end
 
-    it "Breadcrumb, product.nameが表示されること" do
+    it "Breadcrumbでproduct.nameが表示されること" do
       within('.Breadcrumb') do
         expect(page).to have_content(product.name)
       end

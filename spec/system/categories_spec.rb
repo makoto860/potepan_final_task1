@@ -4,64 +4,64 @@ RSpec.describe "categories/show/:id", type: :system do
   let(:root) { create(:taxon, name: 'Categories', parent: nil) }
 
   describe ".Breadcrumb TEST" do
-    let(:deffernt_category) { create(:taxon, parent: root) }
-    let(:category) { create(:taxon, parent: deffernt_category) }
+    let(:parent_category) { create(:taxon, parent: root) }
+    let(:child_category) { create(:taxon, parent: parent_category) }
     let!(:product) do
-      product = create(:product, price: 1, taxons: [category])
+      product = create(:product, price: 1, taxons: [child_category])
       create(:image, viewable: product.master)
       product
     end
     let!(:other_product) do
-      product = create(:product, price: 2, taxons: [deffernt_category])
+      product = create(:product, price: 2, taxons: [parent_category])
       create(:image, viewable: product.master)
       product
     end
 
     before do
-      visit category_path(category.id)
+      visit category_path(child_category.id)
     end
 
-    it "Breadcrumb, category.name linkが表示されること" do
-      within('.Breadcrumb') do
-        expect(page).to have_link(category.name)
-      end
-    end
-
-    it "Breadcrumb, deffent_category.nameが表示されること" do
-      within('.Breadcrumb') do
-        expect(page).to have_link(deffernt_category.name)
-      end
-    end
-
-    it 'Breadcrumb, category.name link表示されないこと' do
-      visit category_path(deffernt_category.id)
+    it 'class Breadcrumb, parent_category.idではchild_category.nameリンクが表示されないこと' do
+      visit category_path(parent_category.id)
       within('ul.Breadcrumb') do
-        expect(page).not_to have_link(category.name, href: category_path(category.id))
+        expect(page).not_to have_link(child_category.name, href: category_path(child_category.id))
       end
     end
 
-    it 'Breadcrumb, category.name link表示されること' do
+    it "class Breadcrumb, child_category.idではchild_category.nameリンクが表示されること" do
       within('.Breadcrumb') do
-        expect(page).to have_link(category.name)
+        expect(page).to have_link(child_category.name)
       end
     end
 
-    it "Breadcrumb, ホームが表示されており、clickでホームに遷移できること" do
+    it "class Breadcrumb, child_category.idではparent_category.nameが表示されること" do
+      within('.Breadcrumb') do
+        expect(page).to have_link(parent_category.name)
+      end
+    end
+
+    it 'class Breadcrumb, child_category.idではchild_category.nameリンクが表示されること' do
+      within('.Breadcrumb') do
+        expect(page).to have_link(child_category.name)
+      end
+    end
+
+    it "class Breadcrumb, child_category.idではホームが表示されており、clickでホームに遷移できること" do
       within('.Breadcrumb') do
         click_on 'ホーム'
         expect(current_path).to eq root_path
       end
     end
 
-    it 'Breadcrumb, product.name表示されないこと' do
+    it 'class Breadcrumb, child_category.idではproduct.nameが表示されないこと' do
       within('.Breadcrumb') do
         expect(page).not_to have_content(product.name)
       end
     end
 
-    it 'Breadcrumb, deffernt.name linkが表示されること' do
+    it 'class Breadcrumb, child_category.idではparent_category.nameリンクが表示されること' do
       within('.Breadcrumb') do
-        expect(page).to have_link(deffernt_category.name)
+        expect(page).to have_link(parent_category.name)
       end
     end
   end

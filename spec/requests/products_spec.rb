@@ -25,9 +25,9 @@ RSpec.describe "Products Page", type: :request do
 
   describe "Breadcrumb Test" do
     let(:root_category) { create(:taxon, name: 'Categories', parent: nil) }
-    let(:different_category) { create(:taxon, name: 'different', parent: root_category) }
+    let(:parent_category) { create(:taxon, name: 'parent_category', parent: root_category) }
     let(:child_category) { create(:taxon) }
-    let!(:product) { create(:product, taxons: [different_category]) }
+    let!(:product) { create(:product, taxons: [parent_category]) }
 
     before do
       get spree.product_path(product.id)
@@ -41,8 +41,8 @@ RSpec.describe "Products Page", type: :request do
       expect(response.body).not_to include child_category.name
     end
 
-    it "Breadcrumbにdifferent_category.nameが含まれること" do
-      expect(response.body).to include different_category.name
+    it "Breadcrumbにparent_category.nameが含まれること" do
+      expect(response.body).to include parent_category.name
     end
   end
 end

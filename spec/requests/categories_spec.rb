@@ -4,15 +4,11 @@ RSpec.describe "Categories/show/:id", type: :request do
   let(:root_taxon) { create(:taxon, name: "Categories") }
   let(:other_parent_taxon) { create(:taxon, parent: root_taxon) }
   let(:taxon) { create(:taxon, name: 'taxon') }
-  # 画像がない商品がテスト対象に含まれないように実装
-  # 別カテゴリ商品に画像を付ける
   let!(:product) do
     product = create(:product, price: 1, taxons: [other_parent_taxon])
     create(:image, viewable: product.master)
     product
   end
-
-  # 他の別カテゴリ商品に画像を付ける
   let!(:other_product) do
     product = create(:product, price: 2, taxons: [taxon])
     create(:image, viewable: product.master)

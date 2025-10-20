@@ -6,15 +6,11 @@ RSpec.describe "categories/show/:id", type: :system do
   describe ".Breadcrumb TEST" do
     let(:deffernt_category) { create(:taxon, parent: root) }
     let(:category) { create(:taxon, parent: deffernt_category) }
-    # 「画像がない商品」がテスト対象に含まれないようにに実装
-    # 別カテゴリ商品に画像を付ける
     let!(:product) do
       product = create(:product, price: 1, taxons: [category])
       create(:image, viewable: product.master)
       product
     end
-
-    # 他の別カテゴリ商品に画像を付ける
     let!(:other_product) do
       product = create(:product, price: 2, taxons: [deffernt_category])
       create(:image, viewable: product.master)
@@ -73,15 +69,11 @@ RSpec.describe "categories/show/:id", type: :system do
   describe "categories/show/id, ul Class CategoryProducts__list, in products/_product TEST" do
     let(:other_taxon) { create(:taxon, parent: root) }
     let(:taxon) { create(:taxon, parent: other_taxon) }
-
-    # 別カテゴリ商品に画像を付ける
     let!(:product) do
       product = create(:product, price: 1, taxons: [taxon])
       create(:image, viewable: product.master)
       product
     end
-
-    # 他の別カテゴリ商品に画像を付ける
     let!(:other_product) do
       product = create(:product, price: 2, taxons: [other_taxon])
       create(:image, viewable: product.master)

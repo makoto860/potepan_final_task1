@@ -1,9 +1,0 @@
-名前を表示する（同じカテゴリ、同じ名前を表示する, 4件）
-shared/_related_products.html.erb
-<h3>一緒に見られている商品</h3>
-<% @related_products.each do |product| %>
-  <%= link_to product_path(product.id) do %>
-    <p><%= product.name %></p>
-    <p><%= product.display_price %></p>
-  <% end %>
-<% end %>

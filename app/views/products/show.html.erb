@@ -58,18 +58,15 @@
       <a class="ProductDetail__add-button" href="/cart">カートに入れる</a>
     </section>
   </div>
-  <%= render 'shared/related_products' %>
+
+  <h1>一緒に見られている商品</h1>
+  <h2>一緒に見られている商品の画像をそれぞれ表示する。</h2>
+  <% @related_products.each do |product| %>
+    <%= link_to product_path(product.id) do %>
+      <p><%= product.name %></p>
+      <p><%= product.display_price %></p>
+      <%= image_tag product.images.first.attachment(:product) %>
+    <% end %>
+  <% end %>
+
 </div>
-ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
-<section class="RelatedProducts">
-  <h3 class="RelatedProducts__title">一緒に見られている商品</h3>
-  <ul class="RelatedProducts__list">
-    <li class="RelatedProduct">
-      <img class="RelatedProduct__image" alt="服" src="/assets/home/category/cloth-73e38cba6f78260794185319feaf449113d108dac320665f27775d73e23abc99.jpg">
-      <p class="RelatedProduct__name">
-        ヒートテックウォームウォームパデットリブブルゾン
-      </p>
-      <span class="RelatedProduct__price">¥ 5,999</span>
-    </li>
-  </ul>
-</section>

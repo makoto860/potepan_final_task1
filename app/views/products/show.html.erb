@@ -58,15 +58,18 @@
       <a class="ProductDetail__add-button" href="/cart">カートに入れる</a>
     </section>
   </div>
-
-  <h1>一緒に見られている商品</h1>
-  <h2>一緒に見られている商品の画像をそれぞれ表示する。</h2>
-  <% @related_products.each do |product| %>
-    <%= link_to product_path(product.id) do %>
-      <p><%= product.name %></p>
-      <p><%= product.display_price %></p>
-      <%= image_tag product.images.first.attachment(:product) %>
-    <% end %>
-  <% end %>
-
+  <section class="RelatedProducts">
+    <h3 class="RelatedProducts__title">一緒に見られている商品</h3>
+    <ul class="RelatedProducts__list">
+      <% @related_products.each do |product| %>
+        <li class="RelatedProduct">
+          <%= link_to product_path(product.id) do %>
+            <%= image_tag product.images.first.attachment(:product), class: 'RelatedProduct__image' %>
+            <p class="RelatedProduct__name"><%= product.name %></p>
+            <span class="RelatedProduct__price"><%= product.display_price %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
 </div>

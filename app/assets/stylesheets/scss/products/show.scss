@@ -205,7 +205,7 @@ h3 {
 
 .SubTotalForItem__select select {
   -webkit-appearance: none;
-  appearance: button; /* <-- appearanceの定義した */
+  appearance: button; //appearanceの定義/
   background: transparent;
   background-image: none;
   border: none;
@@ -240,10 +240,6 @@ select {
   width: 100%;
 }
 
-a {
-  text-decoration: none;
-}
-
 .RelatedProducts__title {
   color: #333;
   font-size: 21px;
@@ -257,20 +253,12 @@ a {
   justify-content: space-between;
 }
 
-ul {
-  margin: 0;
-  padding: 0;
-}
-
 .RelatedProduct {
   width: calc(100% / 4 - 24px);
 }
 
-ul li {
-  list-style-type: none;
-}
-
 .RelatedProduct__image {
+  border: 1px solid #dfe2e6;
   margin-bottom: 8px;
   width: 100%;
 }
@@ -281,10 +269,6 @@ ul li {
   font-weight: 700;
   line-height: 26px;
   margin-bottom: 4px;
-}
-
-p {
-  margin: 0 0 10px;
 }
 
 .RelatedProduct__price {

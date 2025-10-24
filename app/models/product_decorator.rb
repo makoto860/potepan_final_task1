@@ -1,3 +1,4 @@
+# app/models/products_decorator.rb
 module Spree::ProductDecorator
   RELATED_PRODUCTS_COUNT = 4
 

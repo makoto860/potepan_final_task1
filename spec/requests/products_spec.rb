@@ -1,11 +1,20 @@
+# requests/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
-  describe "GET /products/:show" do
+  describe "GET /products/:id" do
     let!(:root_taxon) { create(:taxon, name: "Categories") }
-    let(:taxon) { create(:taxon) }
-    let!(:product) { create(:product, taxons: [taxon]) }
-
+    let(:taxon) { create(:taxon, name: "タクソン", parent: root_taxon) }
+    let!(:product) { create(:product, name: "商品", taxons: [taxon]) }
+    let(:image) { create(:image) }
+    let!(:related_products) do
+      products = create_list(:product, 4, name: "関連商品", taxons: [taxon])
+      products.each_with_index do |p, i|
+        p.update!(name: "related_products #{i + 1}", price: i + 21)
+      end
+      products
+    end
+    
     before do
       get spree.product_path(product.id)
     end
@@ -21,6 +30,12 @@ RSpec.describe "Products Page", type: :request do
     it '価格が含まれること' do
       expect(response.body).to include product.display_price.to_s
     end
+
+    #it 'products/show.html.erbのファイル、RelatedProducts__titleクラスで一緒に見られている商品が4件取得できているテスト' do
+      #related_products.each do |related_product|
+        #expect(response.body).to include(related_product.name)
+      #end
+    #end
   end
 
   describe "Breadcrumb Test" do

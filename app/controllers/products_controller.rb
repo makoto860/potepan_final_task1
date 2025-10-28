@@ -1,4 +1,3 @@
-# app/controllers/products_controller.rb
 class ProductsController < ApplicationController
   RELATED_PRODUCTS_LIMIT = 4
 
@@ -11,12 +10,15 @@ class ProductsController < ApplicationController
 
   private
 
-  # 一緒に見られる商品
+  # 見ている関連商品が属するカテゴリ（Taxon）に属している、自分以外の商品を最大4件まで取得して表示する。
   def find_related_products(product)
-    taxons = product.taxons.pluck(:id)
-    Spree::Product.joins(:taxons)
-                  .where(spree_taxons: { id: taxons })
-                  .where.not(id: product.id)
-                  .limit(RELATED_PRODUCTS_LIMIT)
+    taxon_ids = product.taxons.pluck(:id)
+
+    Spree::Product.
+      joins(:taxons).
+      where(spree_taxons: { id: taxon_ids }).
+      where.not(id: product.id).
+      distinct.
+      limit(RELATED_PRODUCTS_LIMIT)
   end
 end

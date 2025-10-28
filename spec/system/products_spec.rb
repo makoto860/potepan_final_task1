@@ -1,4 +1,3 @@
-#　system/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "product/show/:id", type: :system do

@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
   describe "GET /products/:id" do
-    let!(:root_taxon) { create(:taxon, name: 'Categories', parent: nil) }
+    let!(:root_taxon) { create(:taxon, name: 'Categories') }
     let!(:taxon) { create(:taxon, parent: root_taxon) }
     let!(:product) { create(:product, taxons: [taxon]) }
     let!(:related_product) { create(:product, taxons: [taxon]) }
@@ -14,7 +14,7 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
-    it "show related_productが含まれること" do
+    it "related_productが含まれること" do
       expect(response.body).to include(related_product.name)
     end
 

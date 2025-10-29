@@ -14,7 +14,7 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
-    it "related_productが含まれること" do
+    it "show related_productが含まれること" do
       expect(response.body).to include(related_product.name)
     end
 

@@ -64,7 +64,7 @@
       <% @related_products.each do |product| %>
         <li class="RelatedProduct">
           <%= link_to product_path(product.id) do %>
-            <%= image_tag product.images.first.attachment(:product), class: 'RelatedProduct__image' %>
+            <%= image_tag product.display_image.attachment(:product), class: 'RelatedProduct__image' %>
             <p class="RelatedProduct__name"><%= product.name %></p>
             <span class="RelatedProduct__price"><%= product.display_price %></span>
           <% end %>

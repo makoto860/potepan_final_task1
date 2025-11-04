@@ -4,18 +4,42 @@ RSpec.describe "Products Page", type: :request do
   describe "GET /products/:id" do
     let!(:root_taxon) { create(:taxon, name: 'Categories') }
     let!(:taxon) { create(:taxon, parent: root_taxon) }
+
     let!(:product) { create(:product, taxons: [taxon]) }
-    let!(:related_product) { create(:product, taxons: [taxon]) }
-    let!(:unrelated_product) { create(:product) }
-    let!(:image) { create(:image, viewable: product.master) }
-    let!(:related_image) { create(:image, viewable: related_product.master) }
+    let!(:related_products) do
+      create_list(:product, 5, taxons: [taxon]) do |product, i|
+        product.name = "Related Product #{i + 1}"
+        product.save!
+      end
+    end
+    let!(:related_products_to_display) { related_products.first(4) }
 
     before do
+      create(:image, viewable: product.master)
+      related_products.each { |rp| create(:image, viewable: rp.master) }
       get product_path(product.id)
     end
 
-    it "related_productが含まれること" do
-      expect(response.body).to include(related_product.name)
+    it "viewの一緒に見られる商品の場所で5件目は関連商品に含まれないこと" do
+      expect(response.body).not_to include(related_products.last.name)
+    end
+
+    it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do
+      html = Nokogiri::HTML(response.body)
+      related_names = html.css('ul.RelatedProducts__list li.RelatedProduct p.RelatedProduct__name').map(&:text)
+      expect(related_names).to eq(related_names.uniq)
+    end
+
+    it "viewの一緒に見られている商品の場所で関連する商品だけが含まれること" do
+      html = Nokogiri::HTML(response.body)
+      related_names = html.css('ul.RelatedProducts__list li.RelatedProduct p.RelatedProduct__name').map(&:text)
+      related_products_to_display.each do |rp|
+        expect(related_names).to include(rp.name)
+      end
+    end
+
+    it "viewの一緒に見られている商品の場所で現在見ている商品が関連する商品に含まれないこと" do
+      expect(assigns(:related_products)).not_to include(product)
     end
 
     it "商品の名前を表示すること" do

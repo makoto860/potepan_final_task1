@@ -1,4 +1,3 @@
-# app/models/spree/related_products_finder.rb編集しました。
 module Spree
   class RelatedProductsFinder
     DEFAULT_LIMIT = 4

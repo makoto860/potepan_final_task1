@@ -1,3 +1,4 @@
+# spec/requests/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
@@ -20,6 +21,11 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
+    it "viewの一緒に見られている商品の場所で現在見ている商品が関連する商品に含まれないこと" do
+      names = Nokogiri::HTML(response.body).css('.RelatedProducts p.RelatedProduct__name').map(&:text)
+      expect(names).not_to include(product.name)
+    end
+
     it "viewの一緒に見られる商品の場所で5件目は関連商品に含まれないこと" do
       expect(response.body).not_to include(related_products.last.name)
     end
@@ -36,10 +42,6 @@ RSpec.describe "Products Page", type: :request do
       related_products_to_display.each do |rp|
         expect(related_names).to include(rp.name)
       end
-    end
-
-    it "viewの一緒に見られている商品の場所で現在見ている商品が関連する商品に含まれないこと" do
-      expect(assigns(:related_products)).not_to include(product)
     end
 
     it "商品の名前を表示すること" do

@@ -1,4 +1,3 @@
-# spec/requests/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do

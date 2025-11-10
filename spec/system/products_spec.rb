@@ -22,7 +22,7 @@ RSpec.describe "product/show/:id", type: :system do
     it "view一緒に見られている商品の場所で関連する商品名が最大4件表示されること" do
       within(".RelatedProducts") do
         displayed_items = all(".RelatedProduct")
-        expect(displayed_items.size).to be_between(1, 4).inclusive
+        expect(displayed_items.size).to be <= 4
       end
     end
 

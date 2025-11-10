@@ -8,11 +8,11 @@ module Spree
     end
 
     def call
-      Spree::Product.available
-        .in_taxons(@product.taxons)
-        .where.not(id: @product.id)
-        .distinct
-        .limit(@limit)
+      Spree::Product.available.
+        in_taxons(@product.taxons).
+        where.not(id: @product.id).
+        distinct.
+        limit(@limit)
     end
   end
 end

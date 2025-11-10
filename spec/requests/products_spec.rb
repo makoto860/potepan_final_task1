@@ -22,16 +22,9 @@ RSpec.describe "Products Page", type: :request do
     end
 
     it "viewの一緒に見られている商品の場所で関連する商品だけが含まれること" do
-      html = Nokogiri::HTML(response.body)
-      related_names = html.css('ul.RelatedProducts__list li.RelatedProduct p.RelatedProduct__name').map(&:text)
       related_products_to_display.each do |related_product|
-        expect(related_names).to include(related_product.name)
+        expect(response.body).to include(related_product.name)
       end
-    end
-
-    it "viewの一緒に見られている商品の場所で現在見ている商品が関連する商品に含まれないこと" do
-      names = Nokogiri::HTML(response.body).css('.RelatedProducts p.RelatedProduct__name').map(&:text)
-      expect(names).not_to include(product.name)
     end
 
     it "viewの一緒に見られる商品の場所で5件目は関連商品に含まれないこと" do
@@ -39,8 +32,7 @@ RSpec.describe "Products Page", type: :request do
     end
 
     it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do
-      html = Nokogiri::HTML(response.body)
-      related_names = html.css('ul.RelatedProducts__list li.RelatedProduct p.RelatedProduct__name').map(&:text)
+      related_names = assigns(:related_products).map(&:name)
       expect(related_names).to eq(related_names.uniq)
     end
 

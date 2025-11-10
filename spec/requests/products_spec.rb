@@ -1,3 +1,4 @@
+# spec/requests/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
@@ -7,17 +8,25 @@ RSpec.describe "Products Page", type: :request do
 
     let!(:product) { create(:product, taxons: [taxon]) }
     let!(:related_products) do
-      create_list(:product, 5, taxons: [taxon]) do |product, i|
-        product.name = "Related Product #{i + 1}"
-        product.save!
+      create_list(:product, 5, taxons: [taxon]) do |related_product, i|
+        related_product.name = "Related Product #{i + 1}"
+        create(:image, viewable: related_product.master)
+        related_product.save!
       end
     end
     let!(:related_products_to_display) { related_products.first(4) }
 
     before do
       create(:image, viewable: product.master)
-      related_products.each { |rp| create(:image, viewable: rp.master) }
       get product_path(product.id)
+    end
+
+    it "viewの一緒に見られている商品の場所で関連する商品だけが含まれること" do
+      html = Nokogiri::HTML(response.body)
+      related_names = html.css('ul.RelatedProducts__list li.RelatedProduct p.RelatedProduct__name').map(&:text)
+      related_products_to_display.each do |related_product|
+        expect(related_names).to include(related_product.name)
+      end
     end
 
     it "viewの一緒に見られている商品の場所で現在見ている商品が関連する商品に含まれないこと" do
@@ -33,14 +42,6 @@ RSpec.describe "Products Page", type: :request do
       html = Nokogiri::HTML(response.body)
       related_names = html.css('ul.RelatedProducts__list li.RelatedProduct p.RelatedProduct__name').map(&:text)
       expect(related_names).to eq(related_names.uniq)
-    end
-
-    it "viewの一緒に見られている商品の場所で関連する商品だけが含まれること" do
-      html = Nokogiri::HTML(response.body)
-      related_names = html.css('ul.RelatedProducts__list li.RelatedProduct p.RelatedProduct__name').map(&:text)
-      related_products_to_display.each do |rp|
-        expect(related_names).to include(rp.name)
-      end
     end
 
     it "商品の名前を表示すること" do

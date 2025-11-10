@@ -8,9 +8,11 @@ module Spree
     end
 
     def call
-      scope = Spree::Product.available.where.not(id: @product.id)
-      scope = scope.in_taxons(@product.taxons)
-      scope.distinct.limit(@limit)
+      Spree::Product.available
+        .in_taxons(@product.taxons)
+        .where.not(id: @product.id)
+        .distinct
+        .limit(@limit)
     end
   end
 end

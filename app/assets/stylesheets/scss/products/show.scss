@@ -191,21 +191,8 @@ h3 {
   text-align: center;
 }
 
-.SubTotalForItem__select::before {
-  content: url(/assets/cart/select-arrow-de92befffb046d84f6b6276b03316bbe2e6c6335e4fc777fdb3123586a623b5e.svg);
-  pointer-events: none;
-  position: absolute;
-  top: 15px;
-  right: 18px;
-}
-
-:before {
-  box-sizing: border-box;
-}
-
 .SubTotalForItem__select select {
   -webkit-appearance: none;
-  appearance: button; //appearanceの定義/
   background: transparent;
   background-image: none;
   border: none;

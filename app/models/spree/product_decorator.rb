@@ -1,15 +1,12 @@
-# app/models/spree/product_decorator.rb
+# app/models/spree/product_decorator.rb変更しました。
 module Spree
   module ProductDecorator
-    RELATED_PRODUCTS_LIMIT = 4
-
-    def related_products(limit: RELATED_PRODUCTS_LIMIT)
+    def related_products
       Spree::Product.available
         .includes(master: [:images, :prices])
         .in_taxons(taxons)
         .where.not(id: id)
         .distinct
-        .limit(limit)
     end
   end
 end

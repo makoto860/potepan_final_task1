@@ -1,4 +1,4 @@
-#spec/requests/products_spec.rb
+#spec/requests/products_spec.rb変更しました。
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
@@ -28,6 +28,12 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
+    it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do
+      related_products.each do |related|
+        expect(response.body.scan(/#{related.name}/).count).to eq(1)
+      end
+    end
+
     it "viewの一緒に見られている商品の場所で関連する商品だけが含まれること" do
       related_products.each do |related_products|
         expect(response.body).to include(related_products.name)
@@ -36,11 +42,6 @@ RSpec.describe "Products Page", type: :request do
 
     it "viewの一緒に見られる商品の場所で5件目は関連商品に含まれないこと" do
       expect(response.body).not_to include(unrelated_product.name)
-    end
-
-    it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do
-      related_names = assigns(:related_products).map(&:name)
-      expect(related_names).to eq(related_names.uniq)
     end
 
     it "商品の名前を表示すること" do

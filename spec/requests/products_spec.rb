@@ -4,16 +4,19 @@ RSpec.describe "Products Page", type: :request do
   describe "GET /products/:id" do
     let!(:root_taxon) { create(:taxon, name: 'Categories') }
     let!(:taxon) { create(:taxon, parent: root_taxon) }
-
     let!(:product) { create(:product, taxons: [taxon]) }
     let!(:related_products) do
-      create_list(:product, 5, taxons: [taxon]) do |related_product, i|
-        related_product.name = "Related Product #{i + 1}"
-        create(:image, viewable: related_product.master)
-        related_product.save!
+      create_list(:product, 4, taxons: [taxon]) do
+        |related_product, i| related_product.name = "Related Product #{i + 1}"
+         create(:image, viewable: related_product.master)
+         related_product.save!
+        end
+      end
+    let!(:unrelated_product) do
+      create(:product, taxons: [taxon]).tap do
+        |product| create(:image, viewable: product.master)
       end
     end
-    let!(:related_products_to_display) { related_products.first(4) }
 
     before do
       create(:image, viewable: product.master)
@@ -21,13 +24,13 @@ RSpec.describe "Products Page", type: :request do
     end
 
     it "viewの一緒に見られている商品の場所で関連する商品だけが含まれること" do
-      related_products_to_display.each do |related_product|
-        expect(response.body).to include(related_product.name)
+      related_products.each do |related_products|
+        expect(response.body).to include(related_products.name)
       end
     end
 
     it "viewの一緒に見られる商品の場所で5件目は関連商品に含まれないこと" do
-      expect(response.body).not_to include(related_products.last.name)
+      expect(response.body).not_to include(unrelated_product.name)
     end
 
     it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do

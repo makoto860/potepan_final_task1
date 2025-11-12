@@ -1,4 +1,4 @@
-#spec/requests/products_spec.rb変更しました。
+# spec/requests/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
@@ -31,12 +31,6 @@ RSpec.describe "Products Page", type: :request do
     it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do
       related_products.each do |related|
         expect(response.body.scan(/#{related.name}/).count).to eq(1)
-      end
-    end
-
-    it "viewの一緒に見られている商品の場所で関連する商品だけが含まれること" do
-      related_products.each do |related_products|
-        expect(response.body).to include(related_products.name)
       end
     end
 

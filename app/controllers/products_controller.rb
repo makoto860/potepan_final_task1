@@ -1,4 +1,3 @@
-# ProductsController
 class ProductsController < ApplicationController
   def show
     @product = Spree::Product.includes(master: [:images]).find(params[:id])

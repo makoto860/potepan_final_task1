@@ -1,4 +1,3 @@
-# spec/requests/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
@@ -8,19 +7,19 @@ RSpec.describe "Products Page", type: :request do
     let!(:image) { create(:image) }
     let!(:product) do
       create(:product, taxons: [taxon]).tap do |product|
-      product.images << image
+        product.images << image
       end
     end
     let!(:related_products) do
-      create_list(:product, 4, taxons: [taxon]) do
-        |related_product, i| related_product.name = "Related Product #{i + 1}"
-         create(:image, viewable: related_product.master)
-         related_product.save!
-        end
+      create_list(:product, 4, taxons: [taxon]) do |related_product, i|
+        related_product.name = "Related Product #{i + 1}"
+        create(:image, viewable: related_product.master)
+        related_product.save!
       end
+    end
     let!(:unrelated_product) do
-      create(:product, taxons: [taxon]).tap do
-        |product| create(:image, viewable: product.master)
+      create(:product, taxons: [taxon]).tap do |product|
+        create(:image, viewable: product.master)
       end
     end
 

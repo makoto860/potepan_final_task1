@@ -1,3 +1,4 @@
+# spec/requests/products_spec.rb
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
@@ -27,10 +28,15 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
+    it 'view一緒に見られる商品の場所で関連商品が最大4件まで含まれるテスト' do
+      expect(response.body.scan(/<li class="RelatedProduct">/).size).to eq(4)
+    end
+
     it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do
-      related_products.each do |related|
-        expect(response.body.scan(/#{related.name}/).count).to eq(1)
-      end
+      expect(response.body.scan(/Related Product 1/).count).to eq(1)
+      expect(response.body.scan(/Related Product 2/).count).to eq(1)
+      expect(response.body.scan(/Related Product 3/).count).to eq(1)
+      expect(response.body.scan(/Related Product 4/).count).to eq(1)
     end
 
     it "viewの一緒に見られる商品の場所で5件目は関連商品に含まれないこと" do

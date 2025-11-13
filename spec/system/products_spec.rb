@@ -21,15 +21,13 @@ RSpec.describe "product/show/:id", type: :system do
   describe "class Container ProductsContainer Test" do
     it "view一緒に見られている商品の場所で関連する商品名が最大4件表示されること" do
       within(".RelatedProducts") do
-        displayed_items = all(".RelatedProduct")
-        expect(displayed_items.size).to be <= 4
+        expect(all(".RelatedProduct").size).to be <= 4
       end
     end
 
     it "view一緒に見られている商品の場所で関連する商品名が重複せずそれぞれの商品が表示されているテスト" do
       within(".RelatedProducts") do
-        product_names = all(".RelatedProduct__name").map(&:text)
-        expect(product_names.uniq.size).to eq(product_names.size)
+        expect(all(".RelatedProduct__name").map(&:text).uniq.size).to eq(all(".RelatedProduct__name").map(&:text).size)
       end
     end
 

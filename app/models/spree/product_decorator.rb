@@ -1,8 +1,7 @@
 module Spree
   module ProductDecorator
     def related_products
-      Spree::Product.available.
-        includes(master: [:images, :prices]).
+      Spree::Product.
         in_taxons(taxons).
         where.not(id: id).
         distinct

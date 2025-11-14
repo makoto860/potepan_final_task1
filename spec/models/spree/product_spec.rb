@@ -12,27 +12,22 @@ RSpec.describe Spree::Product, type: :model do
       end
     end
 
+# 変数を参照しない
     it '同じ商品が複数カテゴリに属しているときに、同じ商品が重複せず返ってくるテスト' do
-      related = product.related_products
-      # すべてのother_productsが返る。複数カテゴリで関連商品が重複しない
-      expect(related).to match_array(other_products)
+      expect(product.related_products).to match_array(other_products)
     end
 
-    it '同じ商品が複数カテゴリに属しているときに、同じ商品が重複しないことだけのテスト' do
-      related = product.related_products
-      expect(related.count).to eq(related.uniq.count)
+# 同じ変数で比較しない
+    it '同じ商品が複数カテゴリに属しているときに、関連商品に重複がないことだけをテスト' do
+      expect(product.related_products.map(&:id).size).to eq(product.related_products.map(&:id).uniq.size)
     end
 
     it '関連商品が1つのtaxonカテゴリにしか属していないとき関連商品が重複しないテスト' do
-      result = product.related_products
-      expected_ids = other_products.map(&:id)
-      expect(result.map(&:id).uniq).to match_array(expected_ids)
+      expect(product.related_products.map(&:id).uniq).to match_array(other_products.map(&:id))
     end
 
     it '一緒に見られている商品の場所で現在の商品が関連商品として含まれないテスト' do
-      related = product.related_products
-      expect(related).not_to include(product.name)
+      expect(product.related_products).not_to include(product.name)
     end
-
   end
 end

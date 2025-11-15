@@ -27,6 +27,13 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
+    it '関連商品が最大4件まで含まれるテスト' do
+      related_products.each do |related_product|
+        expect(response.body).to include(related_product.name)
+      end
+      expect(response.size).to eq(4)
+    end
+
     it '関連商品名が含まれること' do
       related_products.each do |related_product|
         expect(response.body).to include(related_product.name)

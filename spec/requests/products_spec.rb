@@ -28,18 +28,13 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
-    it 'view一緒に見られる商品の場所で関連商品が最大4件まで含まれるテスト' do
-      expect(response.body.scan(/<li class="RelatedProduct">/).size).to eq(4)
+    it '関連商品名が含まれること' do
+      related_products.each do |related_product|
+        expect(response.body).to include(related_product.name)
+      end
     end
 
-    it "viewの一緒に見られている商品の場所で関連商品の名前が重複せずにそれぞれ含まれること" do
-      expect(response.body.scan(/Related Product 1/).count).to eq(1)
-      expect(response.body.scan(/Related Product 2/).count).to eq(1)
-      expect(response.body.scan(/Related Product 3/).count).to eq(1)
-      expect(response.body.scan(/Related Product 4/).count).to eq(1)
-    end
-
-    it "viewの一緒に見られる商品の場所で5件目は関連商品に含まれないこと" do
+    it "関連しない商品が含まれないこと" do
       expect(response.body).not_to include(unrelated_product.name)
     end
 

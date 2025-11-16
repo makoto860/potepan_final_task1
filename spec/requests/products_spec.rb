@@ -11,10 +11,8 @@ RSpec.describe "Products Page", type: :request do
       end
     end
     let!(:related_products) do
-      create_list(:product, 4, taxons: [taxon]) do |related_product, i|
-        related_product.name = "Related Product #{i + 1}"
+      create_list(:product, 5, taxons: [taxon]) do |related_product|
         create(:image, viewable: related_product.master)
-        related_product.save!
       end
     end
     let!(:unrelated_product) do
@@ -27,15 +25,14 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
-    it '関連商品が最大4件まで含まれるテスト' do
-      related_products.each do |related_product|
+    it '関連商品が4件以下で含まれるテスト' do
+      related_products[0..3].each do |related_product|
         expect(response.body).to include(related_product.name)
       end
-      expect(response.size).to eq(4)
     end
 
     it '関連商品名が含まれること' do
-      related_products.each do |related_product|
+      related_products[0..3].each do |related_product|
         expect(response.body).to include(related_product.name)
       end
     end

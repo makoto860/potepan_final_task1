@@ -3,9 +3,9 @@ require 'rails_helper'
 RSpec.describe "Products Page", type: :request do
   describe "GET /products/:id" do
     let!(:root_taxon) { create(:taxon, name: 'Categories') }
-    let!(:taxon) { create(:taxon, parent: root_taxon) }
-    let!(:image) { create(:image) }
-    let!(:product) do
+    let(:taxon) { create(:taxon, parent: root_taxon) }
+    let(:image) { create(:image) }
+    let(:product) do
       create(:product, taxons: [taxon]).tap do |product|
         product.images << image
       end
@@ -15,7 +15,7 @@ RSpec.describe "Products Page", type: :request do
         create(:image, viewable: related_product.master)
       end
     end
-    let!(:unrelated_product) do
+    let(:unrelated_product) do
       create(:product, taxons: [taxon]).tap do |product|
         create(:image, viewable: product.master)
       end

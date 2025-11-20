@@ -6,7 +6,7 @@ RSpec.describe Spree::Product, type: :model do
     let(:taxon1) { create(:taxon) }
     let(:taxon2) { create(:taxon) }
     let(:product) { create(:product, taxons: [taxon1, taxon2]) }
-    let!(:related_product) { create_list(:product, 2, taxons: [taxon1, taxon2]) }
+    let!(:related_products) { create_list(:product, 2, taxons: [taxon1, taxon2]) }
 
     it '関連商品が1つのtaxonカテゴリにしか属していないとき関連商品が重複しないテスト' do
       create(:product, taxons: [taxon1])

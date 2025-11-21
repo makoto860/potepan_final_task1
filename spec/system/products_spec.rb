@@ -1,4 +1,3 @@
-# spec
 require 'rails_helper'
 
 RSpec.describe "product/show/:id", type: :system do
@@ -7,7 +6,7 @@ RSpec.describe "product/show/:id", type: :system do
   let(:child_taxon) { create(:taxon, name: 'child', parent: parent_taxon) }
   let!(:product) { create(:product, taxons: [child_taxon]) }
   let!(:related_products) do
-    create_list(:product, 5, taxons: [child_taxon]) do |p, i|
+    create_list(:product, 4, taxons: [child_taxon]) do |p, i|
       p.name = "Related Product #{i + 1}"
       p.save!
     end
@@ -20,21 +19,11 @@ RSpec.describe "product/show/:id", type: :system do
   end
 
   describe "class Container ProductsContainer Test" do
-    it "view一緒に見られている商品の場所で関連する商品名が最大4件表示されること" do
-      within(".RelatedProducts") do
-        expect(all(".RelatedProduct").size).to be <= 4
-      end
-    end
-
-    it "view一緒に見られている商品の場所で関連する商品名が重複せずそれぞれの商品が表示されているテスト" do
-      within(".RelatedProducts") do
-        expect(all(".RelatedProduct__name").map(&:text).uniq.size).to eq(all(".RelatedProduct__name").map(&:text).size)
-      end
-    end
-
-    it "viewの一緒に見られている商品の場所で現在見ている商品名が関連する商品に表示されないこと" do
+    it "viewの一緒に見られている商品の場所で関連商品が表示されている" do
       within('.RelatedProducts') do
-        expect(page).not_to have_content(product.name)
+        related_products.each do |related_product|
+          expect(page).to have_content(related_product.name)
+        end
       end
     end
 

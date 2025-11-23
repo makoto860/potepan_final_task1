@@ -25,11 +25,11 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
-    it '関連商品が5件目は含まれないテスト' do
+    it '関連商品が5件目は含まれないこと' do
       expect(response.body).not_to include(related_products[4].name)
     end
 
-    it '関連商品が4件以下で含まれるテスト' do
+    it '関連商品が4件以下で含まれること' do
       related_products[0..3].each do |related_product|
         expect(response.body).to include(related_product.name)
       end
@@ -39,7 +39,7 @@ RSpec.describe "Products Page", type: :request do
       expect(response.body).not_to include(unrelated_product.name)
     end
 
-    it "商品の名前を表示すること" do
+    it "商品名が含まれること" do
       expect(response.body).to include(product.name)
     end
 

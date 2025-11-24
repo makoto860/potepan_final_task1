@@ -25,6 +25,12 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
+    it '関連商品の価格が含まれること' do
+      related_products.each do |related_product|
+        expect(response.body).to include(related_product.display_price.to_s)
+      end
+    end
+
     it '関連商品が5件目は含まれないこと' do
       expect(response.body).not_to include(related_products[4].name)
     end

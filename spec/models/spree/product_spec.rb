@@ -1,4 +1,3 @@
-# spec/requests/spree/product_spec.rb
 require 'rails_helper'
 
 RSpec.describe Spree::Product, type: :model do

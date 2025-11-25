@@ -1,21 +1,27 @@
+# spec/system/products_spec.rb変更しました。
 require 'rails_helper'
 
 RSpec.describe "product/show/:id", type: :system do
   let!(:root_taxon) { create(:taxon, name: "Categories") }
   let(:parent_taxon) { create(:taxon, parent: root_taxon) }
   let(:child_taxon) { create(:taxon, name: 'child', parent: parent_taxon) }
-  let!(:product) { create(:product, taxons: [child_taxon]) }
-  let!(:related_products) do
-    create_list(:product, 4, taxons: [child_taxon]) do |p, i|
-      p.name = "Related Product #{i + 1}"
-      p.save!
+  let!(:image) { create(:image) }
+  # 1つのブロックでproductの生成と画像紐付けを同時に完結させている
+  let!(:product) do
+    create(:product, taxons: [child_taxon]).tap do |product|
+      product.images << image
     end
   end
-  let!(:unrelated_product) { create(:product) }
+  # 4件のrelated_product を生成。順番に名前を"Related Product 1"～"Related Product 4"に設定。それぞれに画像を紐付け。let!で生成しているのでテスト開始前にすべてDBに存在する処理。
+  let!(:related_products) do
+    create_list(:product, 4, taxons: [child_taxon]) do |related_product, i|
+      related_product.update!(name: "Related Product #{i + 1}")
+      create(:image, viewable: related_product.master)
+    end
+  end
+  let(:unrelated_product) { create(:product) }
 
   before do
-    create(:image, viewable: product.master)
-    related_products.each { |rp| create(:image, viewable: rp.master) }
     visit product_path(product.id)
   end
 

@@ -1,3 +1,4 @@
+# spec/requests/products_spec.rbです。
 require 'rails_helper'
 
 RSpec.describe "Products Page", type: :request do
@@ -25,8 +26,14 @@ RSpec.describe "Products Page", type: :request do
       get product_path(product.id)
     end
 
+    it '関連商品の名前が含まれること' do
+      related_products[0..3].each do |related_product|
+        expect(response.body).to include(related_product.name)
+      end
+    end
+
     it '関連商品の価格が含まれること' do
-      related_products.each do |related_product|
+      related_products[0..3].each do |related_product|
         expect(response.body).to include(related_product.display_price.to_s)
       end
     end

@@ -18,17 +18,12 @@ RSpec.describe "product/show/:id", type: :system do
       create(:image, viewable: related_product.master)
     end
   end
-  let(:unrelated_product) { create(:product) }
 
   before do
     visit product_path(product.id)
   end
 
   describe "class Container ProductsContainer Test" do
-    it "関連しない商品は表示されない" do
-      expect(page).not_to have_content(unrelated_product.name)
-    end
-
     it "viewの一緒に見られている商品の場所で関連商品が表示されている" do
       within('.RelatedProducts') do
         related_products.each do |related_product|

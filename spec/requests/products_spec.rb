@@ -15,40 +15,20 @@ RSpec.describe "Products Page", type: :request do
         create(:image, viewable: related_product.master)
       end
     end
-    let(:unrelated_product) do
-      create(:product, taxons: [taxon]).tap do |product|
-        create(:image, viewable: product.master)
-      end
-    end
 
     before do
       get product_path(product.id)
     end
 
-    it '関連商品の名前が含まれること' do
+    it '関連商品の名前と価格が含まれること' do
       related_products[0..3].each do |related_product|
         expect(response.body).to include(related_product.name)
-      end
-    end
-
-    it '関連商品の価格が含まれること' do
-      related_products[0..3].each do |related_product|
         expect(response.body).to include(related_product.display_price.to_s)
       end
     end
 
     it '関連商品が5件目は含まれないこと' do
       expect(response.body).not_to include(related_products[4].name)
-    end
-
-    it '関連商品が4件以下で含まれること' do
-      related_products[0..3].each do |related_product|
-        expect(response.body).to include(related_product.name)
-      end
-    end
-
-    it "関連しない商品が含まれないこと" do
-      expect(response.body).not_to include(unrelated_product.name)
     end
 
     it "商品名が含まれること" do
